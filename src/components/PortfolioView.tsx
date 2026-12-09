@@ -370,10 +370,10 @@ export default function PortfolioView() {
         {/* ================= ABOUT ME (3-COLUMN) ================= */}
         <motion.section
           id="about"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 18 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.4 }}
           className="scroll-mt-24"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -471,10 +471,10 @@ export default function PortfolioView() {
         {/* ================= MY SKILLS ================= */}
         <motion.section
           id="skills"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 18 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.4 }}
           className="scroll-mt-24 space-y-8"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -499,13 +499,9 @@ export default function PortfolioView() {
             </div>
 
             <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              {TOP_SKILLS.map((skill, idx) => (
-                <motion.div
+              {TOP_SKILLS.map((skill) => (
+                <div
                   key={skill.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.04 }}
                   className="rounded-2xl border border-black/[0.06] bg-white p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
                 >
                   <div
@@ -516,7 +512,7 @@ export default function PortfolioView() {
                   <span className="text-xs font-bold text-[#0F172A]">
                     {skill.name}
                   </span>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -550,10 +546,10 @@ export default function PortfolioView() {
         {/* ================= MY PROJECTS WITH 3D TILT ================= */}
         <motion.section
           id="projects"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 18 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.4 }}
           className="scroll-mt-24 space-y-8"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -580,14 +576,8 @@ export default function PortfolioView() {
             </div>
 
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {displayedProjects.map((project, idx) => (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 20, rotateX: 8 }}
-                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.07, duration: 0.45 }}
-                >
+              {displayedProjects.map((project) => (
+                <div key={project.id}>
                   <Tilt3DCard
                     intensity={8}
                     onClick={() => setSelectedProject(project)}
@@ -603,7 +593,7 @@ export default function PortfolioView() {
                       </p>
                     </div>
                   </Tilt3DCard>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -611,10 +601,10 @@ export default function PortfolioView() {
 
         {/* ================= DARK "MY JOURNEY IN NUMBERS" BANNER ================= */}
         <motion.section
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 18 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.4 }}
           className="relative overflow-hidden rounded-3xl bg-[#0F172A] px-6 sm:px-10 py-10 text-white shadow-xl"
         >
           <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-orange-500/25 blur-3xl" />
@@ -672,10 +662,10 @@ export default function PortfolioView() {
         {/* ================= ACHIEVEMENTS ================= */}
         <motion.section
           id="achievements"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 18 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.4 }}
           className="scroll-mt-24 space-y-8"
         >
           <div>
@@ -724,10 +714,10 @@ export default function PortfolioView() {
         {/* ================= EXPERIENCE & EDUCATION ================= */}
         <motion.section
           id="experience"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 18 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.4 }}
           className="scroll-mt-24 space-y-8"
         >
           <div>
@@ -803,10 +793,10 @@ export default function PortfolioView() {
         {/* ================= GET IN TOUCH (FORM + INFO + 3D ROCKET CARD) ================= */}
         <motion.section
           id="contact"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 18 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.4 }}
           className="scroll-mt-24"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
