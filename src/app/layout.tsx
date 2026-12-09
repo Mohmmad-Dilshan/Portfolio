@@ -32,9 +32,31 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mohmmad-dilshan.vercel.app"),
   title: "Mohmmad Dilshan — Developer & Founder",
   description:
     "Full-Stack Developer (React, Next.js, Node.js) and Founder of CreatorBharat. Building scalable products, security-hardened APIs, and SEO/GEO/AEO solutions.",
+  openGraph: {
+    title: "Mohmmad Dilshan — Full-Stack Developer & Founder",
+    description:
+      "Senior Developer @ SnapTech Digital • Founder @ CreatorBharat (Vande Bharatam Selected). React, Next.js, Node.js, Security Audits & SEO/GEO/AEO.",
+    type: "website",
+    images: [
+      {
+        url: "/images/dilshan-real.jpg",
+        width: 1200,
+        height: 1200,
+        alt: "Mohmmad Dilshan — Full-Stack Developer & Founder",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mohmmad Dilshan — Full-Stack Developer & Founder",
+    description:
+      "Full-Stack Developer & Founder of CreatorBharat. Open to Pan India & Remote roles.",
+    images: ["/images/dilshan-real.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

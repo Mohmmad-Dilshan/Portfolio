@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUp,
   Award,
   Briefcase,
   Check,
@@ -119,7 +120,15 @@ export default function PortfolioView() {
     email: "",
     message: "",
   });
+  const [formSending, setFormSending] = useState(false);
   const [formSent, setFormSent] = useState(false);
+  const [showTopBtn, setShowTopBtn] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTopBtn(window.scrollY > 520);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heroProgress } = useScroll({
@@ -154,17 +163,40 @@ export default function PortfolioView() {
     mouseY.set(0);
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${formState.name || "Visitor"}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setFormSent(true);
-    setTimeout(() => setFormSent(false), 4000);
+    setFormSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+      const data = (await res.json()) as { ok?: boolean; fallback?: boolean };
+      if (data.fallback) {
+        const subject = encodeURIComponent(
+          `Portfolio Inquiry from ${formState.name || "Visitor"}`
+        );
+        const body = encodeURIComponent(
+          `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`
+        );
+        window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+      } else {
+        setFormState({ name: "", email: "", message: "" });
+      }
+      setFormSent(true);
+      setTimeout(() => setFormSent(false), 5000);
+    } catch {
+      const subject = encodeURIComponent(
+        `Portfolio Inquiry from ${formState.name || "Visitor"}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`
+      );
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    } finally {
+      setFormSending(false);
+    }
   };
 
   const displayedProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 3);
@@ -895,10 +927,15 @@ export default function PortfolioView() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F172A] px-5 py-3 text-xs font-semibold text-white hover:bg-orange-500 transition-colors cursor-pointer"
+                  disabled={formSending}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F172A] px-5 py-3 text-xs font-semibold text-white hover:bg-orange-500 disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5" />
-                  {formSent ? "Opening Email Client..." : "Send Message"}
+                  {formSending
+                    ? "Sending..."
+                    : formSent
+                      ? "Message Sent! I'll reply soon."
+                      : "Send Message"}
                 </button>
               </form>
 
@@ -1009,6 +1046,22 @@ export default function PortfolioView() {
           </div>
         </div>
       </footer>
+
+      {/* ================= BACK TO TOP FLOATING BUTTON ================= */}
+      <AnimatePresence>
+        {showTopBtn && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.85, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.85, y: 12 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Back to Top"
+            className="fixed bottom-6 right-6 z-40 rounded-full bg-[#0F172A] p-3 text-white shadow-xl border border-white/10 hover:bg-orange-500 transition-colors cursor-pointer"
+          >
+            <ArrowUp className="h-4 w-4" />
+          </motion.button>
+        )}
+      </AnimatePresence>
 
       {/* ================= CASE STUDY MODAL ================= */}
       <AnimatePresence>
