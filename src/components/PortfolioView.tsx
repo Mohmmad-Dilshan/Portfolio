@@ -34,6 +34,7 @@ import Navbar from "./Navbar";
 import ProjectMockup from "./ProjectMockup";
 import Tilt3DCard from "./Tilt3DCard";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { AppleWaveIcon, SkillBrandIcon } from "./TechIcons";
 import {
   ACHIEVEMENTS,
   EDUCATION,
@@ -157,7 +158,8 @@ export default function PortfolioView() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight leading-[1.08] text-[#0F172A]">
-              Hi, I&apos;m Dilshan <span className="inline-block">👋</span>
+              Hi, I&apos;m Dilshan{" "}
+              <AppleWaveIcon className="inline-block h-10 w-10 sm:h-12 sm:w-12 -mt-2 ml-0.5 drop-shadow-sm" />
               <br />
               Developer &amp;{" "}
               <span className="text-orange-500">Founder.</span>
@@ -406,9 +408,9 @@ export default function PortfolioView() {
                   className="rounded-2xl border border-black/[0.06] bg-white p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
                 >
                   <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl font-mono text-sm font-extrabold ${skill.color}`}
+                    className={`flex h-12 w-12 items-center justify-center rounded-[18px] shadow-sm border border-black/[0.04] ${skill.color}`}
                   >
-                    {skill.badge}
+                    <SkillBrandIcon name={skill.name} />
                   </div>
                   <span className="text-xs font-bold text-[#0F172A]">
                     {skill.name}
@@ -809,9 +811,13 @@ export default function PortfolioView() {
       {/* ================= DARK FOOTER ================= */}
       <footer className="bg-[#0F172A] text-white py-8">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white font-extrabold text-xs">
-              MD
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-full overflow-hidden border-2 border-orange-500/60 shrink-0">
+              <img
+                src="/images/dilshan-real.jpg"
+                alt="Mohmmad Dilshan"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
             <div>
               <div className="text-sm font-bold">Mohmmad Dilshan</div>

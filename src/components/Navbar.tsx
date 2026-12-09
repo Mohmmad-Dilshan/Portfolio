@@ -31,10 +31,14 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left bg-orange-500"
       />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Brand Monogram */}
-        <a href="#" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F172A] text-white font-extrabold text-sm tracking-tighter group-hover:bg-orange-500 transition-colors">
-            MD
+        {/* Brand Avatar + Name */}
+        <a href="#" className="flex items-center gap-3 group">
+          <div className="h-10 w-10 rounded-full overflow-hidden border-2 border-orange-500/40 shadow-sm group-hover:border-orange-500 transition-colors bg-white shrink-0">
+            <img
+              src="/images/dilshan-real.jpg"
+              alt="Mohmmad Dilshan"
+              className="h-full w-full object-cover object-top"
+            />
           </div>
           <div className="leading-tight">
             <div className="text-sm sm:text-base font-bold text-[#0F172A]">
