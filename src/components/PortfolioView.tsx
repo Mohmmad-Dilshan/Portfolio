@@ -336,19 +336,18 @@ export default function PortfolioView() {
               </span>
             </motion.div>
 
-            {/* Handwritten Script Callout */}
+            {/* Modern Glassmorphic Impact Card (Top-Right Corner) */}
             <motion.div
-              style={{ y: badgeY }}
-              className="hidden sm:block absolute right-0 lg:-right-2 top-4 z-20 text-right pointer-events-none"
+              style={{ x: chipX, y: badgeY }}
+              className="hidden sm:flex flex-col gap-1 absolute right-0 lg:-right-2 top-6 z-20 rounded-2xl border border-black/[0.08] bg-white/95 backdrop-blur-md px-4 py-3 shadow-xl pointer-events-none"
             >
-              <Sparkles className="h-5 w-5 text-[#0F172A] ml-auto mb-0.5" />
-              <p className="font-script text-2xl sm:text-3xl font-bold leading-none text-[#0F172A] -rotate-6">
-                Build.
-                <br />
-                Innovate.
-                <br />
-                <span className="text-orange-600">Grow.</span>
-              </p>
+              <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-orange-600">
+                <Trophy className="h-3.5 w-3.5 text-orange-500" />
+                <span>5+ Live Products</span>
+              </div>
+              <div className="font-display text-xs font-extrabold text-[#0F172A]">
+                18+ Repos • Pull Shark ×3
+              </div>
             </motion.div>
           </div>
         </div>
