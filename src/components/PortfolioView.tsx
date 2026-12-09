@@ -7,6 +7,8 @@ import {
   useScroll,
   useTransform,
   useInView,
+  useMotionValue,
+  useSpring,
 } from "framer-motion";
 import {
   ArrowRight,
@@ -24,8 +26,10 @@ import {
   Mail,
   MapPin,
   Rocket,
+  Send,
   ShieldCheck,
   Sparkles,
+  Terminal,
   Trophy,
   X,
   Zap,
@@ -33,6 +37,7 @@ import {
 import Navbar from "./Navbar";
 import ProjectMockup from "./ProjectMockup";
 import Tilt3DCard from "./Tilt3DCard";
+import HeroAmbient3D from "./HeroAmbient3D";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { AppleWaveIcon, SkillBrandIcon } from "./TechIcons";
 import {
@@ -109,6 +114,12 @@ export default function PortfolioView() {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formState, setFormState] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [formSent, setFormSent] = useState(false);
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heroProgress } = useScroll({
@@ -120,6 +131,41 @@ export default function PortfolioView() {
   const blobY = useTransform(heroProgress, [0, 1], [0, -28]);
   const blobRotate = useTransform(heroProgress, [0, 1], [6, 20]);
   const badgeY = useTransform(heroProgress, [0, 1], [0, -20]);
+
+  // 3D Mouse-parallax layers in Hero
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
+  const chipX = useTransform(smoothX, [-1, 1], [-14, 14]);
+  const chipY = useTransform(smoothY, [-1, 1], [-10, 10]);
+  const portraitX = useTransform(smoothX, [-1, 1], [6, -6]);
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    mouseX.set(nx);
+    mouseY.set(ny);
+  };
+
+  const handleHeroMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${formState.name || "Visitor"}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`
+    );
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    setFormSent(true);
+    setTimeout(() => setFormSent(false), 4000);
+  };
 
   const displayedProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 3);
 
@@ -140,6 +186,8 @@ export default function PortfolioView() {
       {/* ================= HERO SECTION WITH 3D SCROLL PARALLAX ================= */}
       <section
         ref={heroRef}
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
         className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-0 overflow-hidden"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center lg:items-end">
@@ -189,24 +237,22 @@ export default function PortfolioView() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-              <div className="flex -space-x-2">
-                {["CB", "ST", "HP", "AI"].map((tag) => (
-                  <div
-                    key={tag}
-                    className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#FAF7F2] bg-[#0F172A] text-[9px] font-bold text-white"
-                  >
-                    {tag}
-                  </div>
-                ))}
+              <div className="inline-flex items-center gap-2 rounded-xl border border-black/[0.08] bg-white/90 px-3.5 py-2 font-mono text-[11px] text-neutral-700 shadow-sm">
+                <Terminal className="h-3.5 w-3.5 text-orange-500 shrink-0" />
+                <span>
+                  shipping:{" "}
+                  <strong className="text-[#0F172A]">CreatorBharat</strong> •{" "}
+                  <strong className="text-[#0F172A]">SnapTech</strong> • Voice AI
+                </span>
               </div>
-              <span className="text-xs font-medium text-neutral-500">
-                5+ live products shipped • Vande Bharatam (Adani Group) Selected
-              </span>
             </div>
           </motion.div>
 
-          {/* Right Real Photo Cutout + 3D Scroll Parallax + Organic Orange Blob */}
+          {/* Right Real Photo Cutout + Subtle 3D WebGL + 3D Mouse Parallax */}
           <div className="lg:col-span-6 relative flex items-end justify-center min-h-[340px] sm:min-h-[420px] lg:min-h-[460px]">
+            {/* Subtle 3D WebGL Orbital Rings & Particles Behind Cutout */}
+            <HeroAmbient3D />
+
             {/* Organic Orange Blob Behind Shoulders/Torso */}
             <motion.div
               style={{ y: blobY, rotate: blobRotate }}
@@ -216,6 +262,7 @@ export default function PortfolioView() {
 
             {/* Clean Trimmed Cutout Resting Flush at Bottom */}
             <motion.div
+              style={{ x: portraitX }}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
@@ -226,6 +273,28 @@ export default function PortfolioView() {
                 alt="Mohmmad Dilshan — Full-Stack Developer & Founder"
                 className="h-[340px] sm:h-[420px] lg:h-[455px] w-auto object-contain select-none"
               />
+            </motion.div>
+
+            {/* 3D Floating Developer Glass Chip (Top-Left Edge, clear of MacBook/Face) */}
+            <motion.div
+              style={{ x: chipX, y: chipY }}
+              className="hidden sm:flex items-center gap-2 absolute left-0 lg:left-2 top-12 z-20 rounded-2xl border border-black/[0.08] bg-[#0F172A]/90 backdrop-blur-md px-3.5 py-2 text-white shadow-xl"
+            >
+              <Code2 className="h-3.5 w-3.5 text-orange-400" />
+              <span className="font-mono text-[11px] font-semibold">
+                Full-Stack Architect
+              </span>
+            </motion.div>
+
+            {/* 3D Floating Founder Chip (Right Edge, clear of Blazer/Watch) */}
+            <motion.div
+              style={{ x: chipX, y: badgeY }}
+              className="hidden sm:flex items-center gap-2 absolute right-0 lg:-right-2 bottom-16 z-20 rounded-2xl border border-black/[0.08] bg-white/95 backdrop-blur-md px-3.5 py-2 shadow-xl"
+            >
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="text-[11px] font-bold text-[#0F172A]">
+                Founder @ CreatorBharat
+              </span>
             </motion.div>
 
             {/* Handwritten Script Callout */}
@@ -699,7 +768,7 @@ export default function PortfolioView() {
           </div>
         </motion.section>
 
-        {/* ================= GET IN TOUCH (3-COLUMN + 3D ROCKET CARD) ================= */}
+        {/* ================= GET IN TOUCH (FORM + INFO + 3D ROCKET CARD) ================= */}
         <motion.section
           id="contact"
           initial={{ opacity: 0, y: 28 }}
@@ -708,101 +777,156 @@ export default function PortfolioView() {
           transition={{ duration: 0.5 }}
           className="scroll-mt-24"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left CTA */}
-            <div className="lg:col-span-4 space-y-4">
-              <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
-                Get In Touch
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
-                Let&apos;s Build Something Great{" "}
-                <span className="text-orange-500">Together.</span>
-              </h2>
-              <p className="text-sm text-neutral-600">
-                Have a role, startup, or product in mind? Let&apos;s discuss how
-                we can turn your ideas into reality.
-              </p>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
-              >
-                Contact Me
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-
-            {/* Center Contact Info Rows */}
-            <div className="lg:col-span-4 space-y-5">
-              <button
-                onClick={handleCopyEmail}
-                className="flex items-center gap-3.5 text-left group cursor-pointer"
-              >
-                <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm group-hover:border-orange-400">
-                  <Mail className="h-4 w-4 text-orange-500" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-neutral-400">
-                    Email
-                  </div>
-                  <div className="text-sm font-bold text-[#0F172A]">
-                    {copiedEmail ? "Copied to clipboard!" : PROFILE.email}
-                  </div>
-                </div>
-              </button>
-
-              <div className="flex items-center gap-3.5">
-                <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm">
-                  <MapPin className="h-4 w-4 text-orange-500" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-neutral-400">
-                    Location
-                  </div>
-                  <div className="text-sm font-bold text-[#0F172A]">
-                    {PROFILE.location}
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Info + Rocket Card */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-3">
+                <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                  Get In Touch
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
+                  Let&apos;s Build Something Great{" "}
+                  <span className="text-orange-500">Together.</span>
+                </h2>
+                <p className="text-sm text-neutral-600">
+                  Have a role, startup, or product in mind? Send a message or
+                  reach out directly.
+                </p>
               </div>
 
-              <div className="flex items-center gap-3.5">
-                <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm">
-                  <Clock className="h-4 w-4 text-orange-500" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-neutral-400">
-                    Availability
-                  </div>
-                  <div className="text-sm font-bold text-[#0F172A]">
-                    Pan India &amp; Remote Roles
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Tilted 3D Rocket Card */}
-            <div className="lg:col-span-4 flex justify-center">
-              <Tilt3DCard intensity={10} className="w-full max-w-[320px]">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="relative block w-full h-52 rounded-3xl bg-[#0F172A] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-300 group"
+              <div className="space-y-3.5">
+                <button
+                  onClick={handleCopyEmail}
+                  className="flex items-center gap-3.5 text-left group cursor-pointer"
                 >
-                  <img
-                    src="/images/rocket-connect.jpg"
-                    alt="Let's Connect"
-                    className="absolute inset-0 h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="relative z-10 p-6 h-full flex flex-col justify-between bg-gradient-to-r from-[#0F172A]/85 via-[#0F172A]/30 to-transparent">
-                    <p className="font-script text-3xl font-bold text-white leading-tight -rotate-3">
-                      Let&apos;s
-                      <br />
-                      <span className="text-orange-400">Connect!</span>
-                    </p>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
-                      Start a conversation <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
+                  <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm group-hover:border-orange-400">
+                    <Mail className="h-4 w-4 text-orange-500" />
                   </div>
-                </a>
-              </Tilt3DCard>
+                  <div>
+                    <div className="text-xs font-semibold text-neutral-400">
+                      Email (click to copy)
+                    </div>
+                    <div className="text-sm font-bold text-[#0F172A]">
+                      {copiedEmail ? "Copied to clipboard!" : PROFILE.email}
+                    </div>
+                  </div>
+                </button>
+
+                <div className="flex items-center gap-3.5">
+                  <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm">
+                    <MapPin className="h-4 w-4 text-orange-500" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-neutral-400">
+                      Location
+                    </div>
+                    <div className="text-sm font-bold text-[#0F172A]">
+                      {PROFILE.location}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3.5">
+                  <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm">
+                    <Clock className="h-4 w-4 text-orange-500" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-neutral-400">
+                      Availability
+                    </div>
+                    <div className="text-sm font-bold text-[#0F172A]">
+                      Pan India &amp; Remote Roles
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Interactive Form + Tilted 3D Rocket Card */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <form
+                onSubmit={handleContactSubmit}
+                className="sm:col-span-7 rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm space-y-4"
+              >
+                <div>
+                  <label className="block text-xs font-semibold text-neutral-500 mb-1">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formState.name}
+                    onChange={(e) =>
+                      setFormState({ ...formState, name: e.target.value })
+                    }
+                    placeholder="Alex Sharma"
+                    className="w-full rounded-xl border border-black/10 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-neutral-400 focus:border-orange-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-neutral-500 mb-1">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={formState.email}
+                    onChange={(e) =>
+                      setFormState({ ...formState, email: e.target.value })
+                    }
+                    placeholder="alex@company.com"
+                    className="w-full rounded-xl border border-black/10 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-neutral-400 focus:border-orange-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-neutral-500 mb-1">
+                    Message
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={formState.message}
+                    onChange={(e) =>
+                      setFormState({ ...formState, message: e.target.value })
+                    }
+                    placeholder="Tell me about the role or project..."
+                    className="w-full rounded-xl border border-black/10 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-neutral-400 focus:border-orange-500 focus:outline-none resize-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F172A] px-5 py-3 text-xs font-semibold text-white hover:bg-orange-500 transition-colors cursor-pointer"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  {formSent ? "Opening Email Client..." : "Send Message"}
+                </button>
+              </form>
+
+              <div className="sm:col-span-5 flex justify-center">
+                <Tilt3DCard intensity={10} className="w-full max-w-[280px]">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="relative block w-full h-60 rounded-3xl bg-[#0F172A] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-300 group"
+                  >
+                    <img
+                      src="/images/rocket-connect.jpg"
+                      alt="Let's Connect"
+                      className="absolute inset-0 h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="relative z-10 p-6 h-full flex flex-col justify-between bg-gradient-to-r from-[#0F172A]/85 via-[#0F172A]/30 to-transparent">
+                      <p className="font-script text-3xl font-bold text-white leading-tight -rotate-3">
+                        Let&apos;s
+                        <br />
+                        <span className="text-orange-400">Connect!</span>
+                      </p>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
+                        Start a conversation{" "}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </a>
+                </Tilt3DCard>
+              </div>
             </div>
           </div>
         </motion.section>
