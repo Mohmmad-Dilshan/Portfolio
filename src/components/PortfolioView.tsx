@@ -39,6 +39,7 @@ import Navbar from "./Navbar";
 import ProjectMockup from "./ProjectMockup";
 import Tilt3DCard from "./Tilt3DCard";
 import HeroAmbient3D from "./HeroAmbient3D";
+import TactileEffects from "./TactileEffects";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { AppleWaveIcon, SkillBrandIcon } from "./TechIcons";
 import {
@@ -131,6 +132,7 @@ export default function PortfolioView() {
   }, []);
 
   const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: pageProgress } = useScroll();
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -213,6 +215,7 @@ export default function PortfolioView() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A] overflow-x-clip">
+      <TactileEffects />
       <Navbar />
 
       {/* ================= HERO SECTION WITH 3D SCROLL PARALLAX ================= */}
@@ -1131,7 +1134,7 @@ export default function PortfolioView() {
         </div>
       </footer>
 
-      {/* ================= BACK TO TOP FLOATING BUTTON ================= */}
+      {/* ================= BACK TO TOP WITH SCROLL PROGRESS RING ================= */}
       <AnimatePresence>
         {showTopBtn && (
           <motion.button
@@ -1140,9 +1143,33 @@ export default function PortfolioView() {
             exit={{ opacity: 0, scale: 0.85, y: 12 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to Top"
-            className="fixed bottom-6 right-6 z-40 rounded-full bg-[#0F172A] p-3 text-white shadow-xl border border-white/10 hover:bg-orange-500 transition-colors cursor-pointer"
+            className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-xl hover:bg-orange-500 transition-colors cursor-pointer"
           >
-            <ArrowUp className="h-4 w-4" />
+            <svg
+              className="absolute inset-0 h-full w-full -rotate-90"
+              viewBox="0 0 48 48"
+              aria-hidden="true"
+            >
+              <circle
+                cx="24"
+                cy="24"
+                r="21"
+                fill="none"
+                stroke="rgba(255,255,255,0.15)"
+                strokeWidth="2.5"
+              />
+              <motion.circle
+                cx="24"
+                cy="24"
+                r="21"
+                fill="none"
+                stroke="#F97316"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                style={{ pathLength: pageProgress }}
+              />
+            </svg>
+            <ArrowUp className="relative z-10 h-4 w-4" />
           </motion.button>
         )}
       </AnimatePresence>
