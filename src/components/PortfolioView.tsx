@@ -336,19 +336,35 @@ export default function PortfolioView() {
               </span>
             </motion.div>
 
-            {/* Modern Glassmorphic Impact Card (Top-Right Corner) */}
-            <motion.div
+            {/* Rotating Circular Studio Stamp (Top-Right Corner) */}
+            <motion.a
+              href="#projects"
               style={{ x: chipX, y: badgeY }}
-              className="hidden sm:flex flex-col gap-1 absolute right-0 lg:-right-2 top-6 z-20 rounded-2xl border border-black/[0.08] bg-white/95 backdrop-blur-md px-4 py-3 shadow-xl pointer-events-none"
+              aria-label="Explore Projects"
+              className="hidden sm:flex items-center justify-center absolute right-1 lg:right-0 top-3 z-20 h-24 w-24 group"
             >
-              <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-orange-600">
-                <Trophy className="h-3.5 w-3.5 text-orange-500" />
-                <span>5+ Live Products</span>
-              </div>
-              <div className="font-display text-xs font-extrabold text-[#0F172A]">
-                18+ Repos • Pull Shark ×3
-              </div>
-            </motion.div>
+              <motion.svg
+                viewBox="0 0 100 100"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+                className="h-full w-full text-[#0F172A]/80 group-hover:text-orange-600 transition-colors"
+              >
+                <defs>
+                  <path
+                    id="stampCircle"
+                    d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                  />
+                </defs>
+                <text className="font-mono text-[9.2px] font-bold uppercase tracking-[0.22em] fill-current">
+                  <textPath href="#stampCircle" startOffset="0%">
+                    BUILD • SHIP • SCALE • FOUNDER •
+                  </textPath>
+                </text>
+              </motion.svg>
+              <span className="absolute flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-white shadow-lg shadow-orange-500/30 group-hover:scale-110 transition-transform">
+                <Code2 className="h-4 w-4" />
+              </span>
+            </motion.a>
           </div>
         </div>
       </section>
