@@ -10,21 +10,21 @@ export default function IntroLoader() {
   useEffect(() => {
     let current = 0;
     const interval = setInterval(() => {
-      current += Math.floor(Math.random() * 14) + 10;
+      current += Math.floor(Math.random() * 4) + 4;
       if (current >= 100) {
         current = 100;
         setProgress(100);
         clearInterval(interval);
-        setTimeout(() => setShow(false), 260);
+        setTimeout(() => setShow(false), 420);
       } else {
         setProgress(current);
       }
-    }, 65);
+    }, 85);
 
     const safetyTimeout = setTimeout(() => {
       setProgress(100);
       setShow(false);
-    }, 1500);
+    }, 3200);
 
     return () => {
       clearInterval(interval);
@@ -38,7 +38,7 @@ export default function IntroLoader() {
         <motion.div
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
           onClick={() => setShow(false)}
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-[#0F172A] px-6 py-10 text-white select-none cursor-pointer"
           aria-label="Loading Portfolio"
