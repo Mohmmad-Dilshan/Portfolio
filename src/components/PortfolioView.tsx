@@ -115,11 +115,10 @@ export default function PortfolioView() {
     offset: ["start start", "end start"],
   });
 
-  // 3D Scroll-linked parallax transforms
-  const photoY = useTransform(heroProgress, [0, 1], [0, 48]);
-  const blobY = useTransform(heroProgress, [0, 1], [0, -36]);
-  const blobRotate = useTransform(heroProgress, [0, 1], [6, 22]);
-  const badgeY = useTransform(heroProgress, [0, 1], [0, -24]);
+  // 3D Scroll-linked parallax transforms (blob & badge only, photo stays flush)
+  const blobY = useTransform(heroProgress, [0, 1], [0, -28]);
+  const blobRotate = useTransform(heroProgress, [0, 1], [6, 20]);
+  const badgeY = useTransform(heroProgress, [0, 1], [0, -20]);
 
   const displayedProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 3);
 
@@ -140,7 +139,7 @@ export default function PortfolioView() {
       {/* ================= HERO SECTION WITH 3D SCROLL PARALLAX ================= */}
       <section
         ref={heroRef}
-        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-0"
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-0 overflow-hidden"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center lg:items-end">
           {/* Left Copy */}
@@ -148,12 +147,12 @@ export default function PortfolioView() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="lg:col-span-6 space-y-5 text-center lg:text-left pb-4 lg:pb-10"
+            className="lg:col-span-6 space-y-5 text-center lg:text-left pb-4 lg:pb-12"
           >
             <div className="flex justify-center lg:justify-start">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF0E6] border border-orange-200/70 px-3.5 py-1.5 text-xs font-semibold text-orange-600">
                 <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
-                Available for Full-Stack Roles (Jaipur &amp; Remote)
+                Available for Full-Stack Roles (Pan India &amp; Remote)
               </span>
             </div>
 
@@ -205,33 +204,32 @@ export default function PortfolioView() {
           </motion.div>
 
           {/* Right Real Photo Cutout + 3D Scroll Parallax + Organic Orange Blob */}
-          <div className="lg:col-span-6 relative flex items-end justify-center min-h-[360px] sm:min-h-[440px] lg:min-h-[470px]">
+          <div className="lg:col-span-6 relative flex items-end justify-center min-h-[340px] sm:min-h-[420px] lg:min-h-[460px]">
             {/* Organic Orange Blob Behind Shoulders/Torso */}
             <motion.div
               style={{ y: blobY, rotate: blobRotate }}
-              className="absolute bottom-2 h-64 w-64 sm:h-[320px] sm:w-[320px] lg:h-[350px] lg:w-[350px] bg-orange-500 rounded-[62%_38%_46%_54%/55%_44%_56%_45%] opacity-95 shadow-2xl shadow-orange-500/20"
+              className="absolute bottom-4 h-64 w-64 sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px] bg-orange-500 rounded-[62%_38%_46%_54%/55%_44%_56%_45%] opacity-95 shadow-2xl shadow-orange-500/20"
               aria-hidden="true"
             />
 
-            {/* Clean Transparent Cutout Resting Flush at Bottom */}
+            {/* Clean Trimmed Cutout Resting Flush at Bottom */}
             <motion.div
-              style={{ y: photoY }}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
               className="relative z-10 flex items-end justify-center"
             >
               <img
-                src="/images/dilshan-cutout-v2.png"
+                src="/images/dilshan-cutout-v3.png"
                 alt="Mohmmad Dilshan — Full-Stack Developer & Founder"
-                className="h-[360px] sm:h-[440px] lg:h-[475px] w-auto object-contain select-none"
+                className="h-[340px] sm:h-[420px] lg:h-[455px] w-auto object-contain select-none"
               />
             </motion.div>
 
             {/* Handwritten Script Callout */}
             <motion.div
               style={{ y: badgeY }}
-              className="hidden sm:block absolute right-0 lg:-right-2 top-10 z-20 text-right pointer-events-none"
+              className="hidden sm:block absolute right-0 lg:-right-2 top-4 z-20 text-right pointer-events-none"
             >
               <Sparkles className="h-5 w-5 text-[#0F172A] ml-auto mb-0.5" />
               <p className="font-script text-2xl sm:text-3xl font-bold leading-none text-[#0F172A] -rotate-6">
@@ -247,7 +245,7 @@ export default function PortfolioView() {
       </section>
 
       {/* ================= TRUST / TECH STRIP ================= */}
-      <div className="bg-white border-y border-black/[0.06] py-5">
+      <div className="relative z-20 bg-white border-y border-black/[0.06] py-5">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <span className="text-xs font-semibold text-neutral-500">
             Core stack &amp; platforms
@@ -773,7 +771,7 @@ export default function PortfolioView() {
                     Availability
                   </div>
                   <div className="text-sm font-bold text-[#0F172A]">
-                    Jaipur &amp; Remote Roles
+                    Pan India &amp; Remote Roles
                   </div>
                 </div>
               </div>

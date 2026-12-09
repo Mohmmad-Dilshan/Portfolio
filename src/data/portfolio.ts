@@ -45,7 +45,7 @@ export const PROFILE = {
   title: "Full-Stack Developer",
   subtitle: "React • Next.js • Node.js • Scalable Systems",
   location: "Bhilwara, Rajasthan, India",
-  availability: "Open to Full-Stack Roles (Jaipur & Remote)",
+  availability: "Open to Full-Stack Roles (Pan India & Remote)",
   email: "dilsedilshan1@gmail.com",
   summary:
     "Full-Stack Developer who builds and ships complete products, from database and API design to deployment. Currently Senior Developer at SnapTech Digital and founder of CreatorBharat, a live creator-brand discovery platform. Strong in security auditing, SEO/GEO/AEO, and scalable system design.",

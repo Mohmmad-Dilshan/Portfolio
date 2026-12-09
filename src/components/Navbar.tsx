@@ -37,7 +37,9 @@ export default function Navbar() {
             MD
           </div>
           <div className="leading-tight">
-            <div className="text-base font-bold text-[#0F172A]">Dilshan</div>
+            <div className="text-sm sm:text-base font-bold text-[#0F172A]">
+              Mohmmad Dilshan
+            </div>
             <div className="text-[11px] text-neutral-500 font-medium">
               Developer • Founder
             </div>
