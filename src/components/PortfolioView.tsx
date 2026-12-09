@@ -970,21 +970,21 @@ export default function PortfolioView() {
       </main>
 
       {/* ================= LAYERED PEACH + CURVED ORANGE FOOTER ================= */}
-      <footer className="relative mt-20 bg-[#FCECE3] pt-16 text-[#0F172A]">
+      <footer className="relative mt-24 sm:mt-28 bg-[#FCECE3] pt-10 sm:pt-14 text-[#0F172A]">
         {/* Overlapping Vibrant Orange CTA Banner */}
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 -mt-24 mb-12 relative z-10">
-          <div className="rounded-2xl bg-orange-500 px-6 sm:px-10 py-6 sm:py-7 shadow-[0_20px_45px_rgba(249,115,22,0.28)] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 -mt-20 sm:-mt-24 mb-8 sm:mb-12 relative z-10">
+          <div className="rounded-2xl bg-orange-500 px-5 sm:px-10 py-5 sm:py-7 shadow-[0_20px_45px_rgba(249,115,22,0.28)] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
-              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+              <h3 className="font-display text-lg sm:text-2xl font-extrabold text-white">
                 Ready to get started?
               </h3>
-              <p className="text-xs sm:text-sm text-orange-100 mt-0.5">
+              <p className="text-xs sm:text-sm text-orange-100 mt-1">
                 Open to Full-Stack roles (Pan India &amp; Remote) &amp; product builds.
               </p>
             </div>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/70 bg-white/10 hover:bg-white hover:text-orange-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/70 bg-white/15 hover:bg-white hover:text-orange-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all shrink-0"
             >
               Contact Me
               <ArrowRight className="h-4 w-4" />
@@ -992,10 +992,10 @@ export default function PortfolioView() {
           </div>
         </div>
 
-        {/* Multi-Column Footer Content */}
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+        {/* Multi-Column Footer Content (Clean 2-Col Links on Mobile) */}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 sm:gap-10">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="col-span-2 lg:col-span-4 space-y-3.5">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full overflow-hidden border-2 border-orange-500/60 shrink-0 bg-white">
                 <img
@@ -1055,8 +1055,8 @@ export default function PortfolioView() {
             </div>
           </div>
 
-          {/* Navigation Column */}
-          <div className="lg:col-span-2 space-y-3">
+          {/* Navigation Column (Left half on mobile) */}
+          <div className="col-span-1 lg:col-span-2 space-y-2.5">
             <h4 className="font-display text-sm font-extrabold text-[#0F172A]">
               Explore
             </h4>
@@ -1089,8 +1089,8 @@ export default function PortfolioView() {
             </ul>
           </div>
 
-          {/* Featured Work Column */}
-          <div className="lg:col-span-3 space-y-3">
+          {/* Featured Work Column (Right half on mobile) */}
+          <div className="col-span-1 lg:col-span-3 space-y-2.5">
             <h4 className="font-display text-sm font-extrabold text-[#0F172A]">
               Featured Work
             </h4>
@@ -1109,11 +1109,11 @@ export default function PortfolioView() {
           </div>
 
           {/* Connect Column */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="col-span-2 lg:col-span-3 space-y-2.5 border-t border-black/[0.06] pt-5 lg:border-t-0 lg:pt-0">
             <h4 className="font-display text-sm font-extrabold text-[#0F172A]">
               Connect
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
+            <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-600">
               <li>
                 <a
                   href={`mailto:${PROFILE.email}`}
@@ -1131,11 +1131,11 @@ export default function PortfolioView() {
         </div>
 
         {/* Curved Vibrant Orange Bottom Arc */}
-        <div className="relative overflow-hidden pt-4">
+        <div className="relative overflow-hidden pt-2">
           <svg
             viewBox="0 0 1440 70"
             preserveAspectRatio="none"
-            className="block w-full h-10 sm:h-14 text-orange-500"
+            className="block w-full h-8 sm:h-14 text-orange-500"
             aria-hidden="true"
           >
             <path
@@ -1143,7 +1143,7 @@ export default function PortfolioView() {
               d="M0,64 C360,0 1080,0 1440,64 L1440,70 L0,70 Z"
             />
           </svg>
-          <div className="bg-orange-500 pb-4 pt-1 text-center text-xs font-semibold text-white">
+          <div className="bg-orange-500 pb-4 pt-1 px-4 text-center text-[11px] sm:text-xs font-semibold text-white">
             © 2026 {PROFILE.name}. All rights reserved.
           </div>
         </div>
