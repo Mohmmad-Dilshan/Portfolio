@@ -125,6 +125,7 @@ export default function PortfolioView() {
   const [formSending, setFormSending] = useState(false);
   const [formSent, setFormSent] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setShowTopBtn(window.scrollY > 520);
@@ -216,7 +217,7 @@ export default function PortfolioView() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A] overflow-x-clip">
-      <IntroLoader />
+      <IntroLoader onComplete={() => setHeroReady(true)} />
       <TactileEffects />
       <Navbar />
 
@@ -228,29 +229,61 @@ export default function PortfolioView() {
         className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-0 overflow-hidden"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center lg:items-end">
-          {/* Left Copy */}
+          {/* Left Copy (Staggered Post-Intro Entrance) */}
           <div className="lg:col-span-6 space-y-5 text-center lg:text-left pb-2 lg:pb-12">
-            <div className="flex justify-center lg:justify-start">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.45, delay: 0.12 }}
+              className="flex justify-center lg:justify-start"
+            >
               <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF0E6] border border-orange-200/70 px-3.5 py-1.5 text-xs font-semibold text-orange-600">
                 <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
                 Available for Full-Stack Roles (Pan India &amp; Remote)
               </span>
-            </div>
+            </motion.div>
 
             <h1 className="font-display text-4xl sm:text-6xl lg:text-[66px] font-extrabold tracking-[-0.04em] leading-[1.02] text-[#0F172A]">
-              Hi, I&apos;m Dilshan{" "}
-              <AppleWaveIcon className="inline-block h-10 w-10 sm:h-12 sm:w-12 -mt-2 ml-0.5 drop-shadow-sm" />
-              <br />
-              Developer &amp;{" "}
-              <span className="text-orange-500">Founder.</span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: "100%" }}
+                  animate={heroReady ? { y: 0 } : { y: "100%" }}
+                  transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="block"
+                >
+                  Hi, I&apos;m Dilshan{" "}
+                  <AppleWaveIcon className="inline-block h-10 w-10 sm:h-12 sm:w-12 -mt-2 ml-0.5 drop-shadow-sm" />
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: "100%" }}
+                  animate={heroReady ? { y: 0 } : { y: "100%" }}
+                  transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className="block"
+                >
+                  Developer &amp;{" "}
+                  <span className="text-orange-500">Founder.</span>
+                </motion.span>
+              </span>
             </h1>
 
-            <p className="mx-auto lg:mx-0 max-w-lg text-sm sm:text-lg text-neutral-600 leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.45, delay: 0.42 }}
+              className="mx-auto lg:mx-0 max-w-lg text-sm sm:text-lg text-neutral-600 leading-relaxed"
+            >
               I build modern web experiences, scalable full-stack products, and
               security-hardened digital solutions that help businesses grow.
-            </p>
+            </motion.p>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.45, delay: 0.52 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1"
+            >
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 text-sm font-semibold text-white hover:bg-orange-500 transition-all shadow-md shadow-black/10 hover:scale-[1.02]"
@@ -266,9 +299,14 @@ export default function PortfolioView() {
                 <Download className="h-4 w-4 text-neutral-600" />
                 Download CV
               </a>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.45, delay: 0.62 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2"
+            >
               <div className="inline-flex items-center gap-2 rounded-xl border border-black/[0.08] bg-white/90 px-3.5 py-2 font-mono text-[11px] text-neutral-700 shadow-sm">
                 <Terminal className="h-3.5 w-3.5 text-orange-500 shrink-0" />
                 <span>
@@ -277,7 +315,7 @@ export default function PortfolioView() {
                   <strong className="text-[#0F172A]">SnapTech</strong> • Voice AI
                 </span>
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* Right Real Photo Cutout + Subtle 3D WebGL + 3D Mouse Parallax */}
@@ -288,7 +326,10 @@ export default function PortfolioView() {
             {/* Organic Orange Blob Behind Shoulders/Torso (Continuously Orbiting) */}
             <motion.div
               style={{ y: blobY }}
+              initial={{ scale: 0.72, opacity: 0 }}
               animate={{
+                scale: heroReady ? 1 : 0.72,
+                opacity: heroReady ? 0.95 : 0,
                 rotate: [0, 360],
                 borderRadius: [
                   "62% 38% 46% 54% / 55% 44% 56% 45%",
@@ -297,16 +338,25 @@ export default function PortfolioView() {
                 ],
               }}
               transition={{
+                scale: { duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] },
+                opacity: { duration: 0.5, delay: 0.25 },
                 rotate: { duration: 22, repeat: Infinity, ease: "linear" },
                 borderRadius: { duration: 8, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="absolute bottom-3 h-56 w-56 sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px] bg-orange-500 opacity-95 shadow-2xl shadow-orange-500/20"
+              className="absolute bottom-3 h-56 w-56 sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px] bg-orange-500 shadow-2xl shadow-orange-500/20"
               aria-hidden="true"
             />
 
             {/* Clean Trimmed Cutout Resting Flush at Bottom */}
             <motion.div
               style={{ x: portraitX }}
+              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              animate={
+                heroReady
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 40, scale: 0.95 }
+              }
+              transition={{ duration: 0.65, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 flex items-end justify-center"
             >
               <img
@@ -319,6 +369,9 @@ export default function PortfolioView() {
             {/* 3D Floating Developer Glass Chip (Top-Left Edge, clear of MacBook/Face) */}
             <motion.div
               style={{ x: chipX, y: chipY }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={heroReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.45, delay: 0.55 }}
               className="hidden sm:flex items-center gap-2 absolute left-0 lg:left-2 top-12 z-20 rounded-2xl border border-black/[0.08] bg-[#0F172A]/90 backdrop-blur-md px-3.5 py-2 text-white shadow-xl"
             >
               <Code2 className="h-3.5 w-3.5 text-orange-400" />
@@ -330,6 +383,9 @@ export default function PortfolioView() {
             {/* 3D Floating Founder Chip (Right Edge, clear of Blazer/Watch) */}
             <motion.div
               style={{ x: chipX, y: badgeY }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={heroReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.45, delay: 0.65 }}
               className="hidden sm:flex items-center gap-2 absolute right-0 lg:-right-2 bottom-16 z-20 rounded-2xl border border-black/[0.08] bg-white/95 backdrop-blur-md px-3.5 py-2 shadow-xl"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -342,6 +398,9 @@ export default function PortfolioView() {
             <motion.a
               href="#projects"
               style={{ x: chipX, y: badgeY }}
+              initial={{ opacity: 0, scale: 0.75 }}
+              animate={heroReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
+              transition={{ duration: 0.45, delay: 0.7 }}
               aria-label="Explore Projects"
               className="hidden sm:flex items-center justify-center absolute right-1 lg:right-0 top-3 z-20 h-24 w-24 group"
             >
