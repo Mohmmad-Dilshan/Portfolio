@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${bricolage.variable} ${caveat.variable} ${jakarta.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#FAF7F2] text-[#0F172A] font-sans selection:bg-orange-500 selection:text-white overflow-x-hidden">
+      <body className="min-h-screen bg-[#FAF7F2] text-[#0F172A] font-sans selection:bg-orange-500 selection:text-white overflow-x-clip">
         {children}
       </body>
     </html>

@@ -212,7 +212,7 @@ export default function PortfolioView() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A] overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A] overflow-x-clip">
       <Navbar />
 
       {/* ================= HERO SECTION WITH 3D SCROLL PARALLAX ================= */}
@@ -224,12 +224,7 @@ export default function PortfolioView() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center lg:items-end">
           {/* Left Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="lg:col-span-6 space-y-5 text-center lg:text-left pb-4 lg:pb-12"
-          >
+          <div className="lg:col-span-6 space-y-5 text-center lg:text-left pb-2 lg:pb-12">
             <div className="flex justify-center lg:justify-start">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF0E6] border border-orange-200/70 px-3.5 py-1.5 text-xs font-semibold text-orange-600">
                 <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
@@ -278,32 +273,29 @@ export default function PortfolioView() {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Real Photo Cutout + Subtle 3D WebGL + 3D Mouse Parallax */}
-          <div className="lg:col-span-6 relative flex items-end justify-center min-h-[340px] sm:min-h-[420px] lg:min-h-[460px]">
+          <div className="lg:col-span-6 relative flex items-end justify-center min-h-[290px] sm:min-h-[420px] lg:min-h-[460px]">
             {/* Subtle 3D WebGL Orbital Rings & Particles Behind Cutout */}
             <HeroAmbient3D />
 
             {/* Organic Orange Blob Behind Shoulders/Torso */}
             <motion.div
               style={{ y: blobY, rotate: blobRotate }}
-              className="absolute bottom-4 h-64 w-64 sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px] bg-orange-500 rounded-[62%_38%_46%_54%/55%_44%_56%_45%] opacity-95 shadow-2xl shadow-orange-500/20"
+              className="absolute bottom-3 h-56 w-56 sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px] bg-orange-500 rounded-[62%_38%_46%_54%/55%_44%_56%_45%] opacity-95 shadow-2xl shadow-orange-500/20"
               aria-hidden="true"
             />
 
             {/* Clean Trimmed Cutout Resting Flush at Bottom */}
             <motion.div
               style={{ x: portraitX }}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
               className="relative z-10 flex items-end justify-center"
             >
               <img
                 src="/images/dilshan-cutout-v3.png"
                 alt="Mohmmad Dilshan — Full-Stack Developer & Founder"
-                className="h-[340px] sm:h-[420px] lg:h-[455px] w-auto object-contain select-none"
+                className="h-[290px] sm:h-[420px] lg:h-[455px] w-auto object-contain select-none"
               />
             </motion.div>
 
