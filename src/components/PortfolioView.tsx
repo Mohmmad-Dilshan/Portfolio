@@ -283,10 +283,22 @@ export default function PortfolioView() {
             {/* Subtle 3D WebGL Orbital Rings & Particles Behind Cutout */}
             <HeroAmbient3D />
 
-            {/* Organic Orange Blob Behind Shoulders/Torso */}
+            {/* Organic Orange Blob Behind Shoulders/Torso (Continuously Orbiting) */}
             <motion.div
-              style={{ y: blobY, rotate: blobRotate }}
-              className="absolute bottom-3 h-56 w-56 sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px] bg-orange-500 rounded-[62%_38%_46%_54%/55%_44%_56%_45%] opacity-95 shadow-2xl shadow-orange-500/20"
+              style={{ y: blobY }}
+              animate={{
+                rotate: [0, 360],
+                borderRadius: [
+                  "62% 38% 46% 54% / 55% 44% 56% 45%",
+                  "45% 55% 60% 40% / 42% 58% 42% 58%",
+                  "62% 38% 46% 54% / 55% 44% 56% 45%",
+                ],
+              }}
+              transition={{
+                rotate: { duration: 22, repeat: Infinity, ease: "linear" },
+                borderRadius: { duration: 8, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute bottom-3 h-56 w-56 sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px] bg-orange-500 opacity-95 shadow-2xl shadow-orange-500/20"
               aria-hidden="true"
             />
 

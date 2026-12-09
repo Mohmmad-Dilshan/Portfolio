@@ -98,11 +98,16 @@ export default function HeroAmbient3D() {
     window.addEventListener("resize", onResize);
 
     let frameId = 0;
+    let t = 0;
     const animate = () => {
       frameId = requestAnimationFrame(animate);
-      ring1.rotation.z += 0.003;
-      ring2.rotation.z -= 0.0022;
-      pts.rotation.y += 0.002;
+      t += 0.012;
+      ring1.rotation.z += 0.006;
+      ring1.rotation.x = 1.1 + Math.sin(t * 0.7) * 0.22;
+      ring2.rotation.z -= 0.005;
+      ring2.rotation.y = 0.9 + Math.cos(t * 0.6) * 0.25;
+      pts.rotation.y += 0.0045;
+      pts.rotation.x += 0.0018;
       group.rotation.y += (mx - group.rotation.y) * 0.04;
       group.rotation.x += (my - group.rotation.x) * 0.04;
       renderer.render(scene, camera);
