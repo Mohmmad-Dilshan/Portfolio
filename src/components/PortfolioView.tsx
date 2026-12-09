@@ -157,7 +157,7 @@ export default function PortfolioView() {
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight leading-[1.08] text-[#0F172A]">
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-[66px] font-extrabold tracking-[-0.04em] leading-[1.02] text-[#0F172A]">
               Hi, I&apos;m Dilshan{" "}
               <AppleWaveIcon className="inline-block h-10 w-10 sm:h-12 sm:w-12 -mt-2 ml-0.5 drop-shadow-sm" />
               <br />
