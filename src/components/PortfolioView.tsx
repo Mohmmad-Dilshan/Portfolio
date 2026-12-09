@@ -969,80 +969,182 @@ export default function PortfolioView() {
         </motion.section>
       </main>
 
-      {/* ================= DARK FOOTER ================= */}
-      <footer className="bg-[#0F172A] text-white py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full overflow-hidden border-2 border-orange-500/60 shrink-0">
-              <img
-                src="/images/dilshan-real.jpg"
-                alt="Mohmmad Dilshan"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
+      {/* ================= LAYERED PEACH + CURVED ORANGE FOOTER ================= */}
+      <footer className="relative mt-20 bg-[#FCECE3] pt-16 text-[#0F172A]">
+        {/* Overlapping Vibrant Orange CTA Banner */}
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 -mt-24 mb-12 relative z-10">
+          <div className="rounded-2xl bg-orange-500 px-6 sm:px-10 py-6 sm:py-7 shadow-[0_20px_45px_rgba(249,115,22,0.28)] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
-              <div className="text-sm font-bold">Mohmmad Dilshan</div>
-              <div className="text-[11px] text-slate-400">
-                Developer • Founder
-              </div>
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+                Ready to get started?
+              </h3>
+              <p className="text-xs sm:text-sm text-orange-100 mt-0.5">
+                Open to Full-Stack roles (Pan India &amp; Remote) &amp; product builds.
+              </p>
             </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-300">
-            <a href="#" className="hover:text-orange-400 transition-colors">
-              Home
-            </a>
-            <a href="#about" className="hover:text-orange-400 transition-colors">
-              About
-            </a>
-            <a
-              href="#projects"
-              className="hover:text-orange-400 transition-colors"
-            >
-              Projects
-            </a>
-            <a
-              href="#achievements"
-              className="hover:text-orange-400 transition-colors"
-            >
-              Achievements
-            </a>
             <a
               href="#contact"
-              className="hover:text-orange-400 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/70 bg-white/10 hover:bg-white hover:text-orange-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-all shrink-0"
             >
-              Contact
+              Contact Me
+              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
+        </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href={PROFILE.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="rounded-full bg-white/10 p-2 text-white hover:bg-orange-500 transition-colors"
-            >
-              <GithubIcon className="h-4 w-4" />
-            </a>
-            <a
-              href={PROFILE.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="rounded-full bg-white/10 p-2 text-white hover:bg-orange-500 transition-colors"
-            >
-              <LinkedinIcon className="h-4 w-4" />
-            </a>
-            <a
-              href={PROFILE.socials.website}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Website"
-              className="rounded-full bg-white/10 p-2 text-white hover:bg-orange-500 transition-colors"
-            >
-              <Globe className="h-4 w-4" />
-            </a>
+        {/* Multi-Column Footer Content */}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full overflow-hidden border-2 border-orange-500/60 shrink-0 bg-white">
+                <img
+                  src="/images/dilshan-real.jpg"
+                  alt="Mohmmad Dilshan"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div>
+                <div className="font-display text-base font-extrabold text-[#0F172A]">
+                  Mohmmad Dilshan
+                </div>
+                <div className="text-xs text-neutral-600 font-medium">
+                  Developer • Founder
+                </div>
+              </div>
+            </div>
+            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-xs">
+              Building complete full-stack products from database &amp; API
+              architecture to security auditing and SEO/GEO/AEO.
+            </p>
+            <div className="flex items-center gap-2.5 pt-1">
+              <a
+                href={PROFILE.socials.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0F172A] shadow-sm hover:bg-orange-500 hover:text-white transition-colors"
+              >
+                <GithubIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={PROFILE.socials.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0A66C2] shadow-sm hover:bg-orange-500 hover:text-white transition-colors"
+              >
+                <LinkedinIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={PROFILE.socials.website}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Website"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-orange-500 shadow-sm hover:bg-orange-500 hover:text-white transition-colors"
+              >
+                <Globe className="h-4 w-4" />
+              </a>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                aria-label="Email"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-emerald-600 shadow-sm hover:bg-orange-500 hover:text-white transition-colors"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Navigation Column */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="font-display text-sm font-extrabold text-[#0F172A]">
+              Explore
+            </h4>
+            <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
+              <li>
+                <a href="#" className="hover:text-orange-600 transition-colors">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="hover:text-orange-600 transition-colors">
+                  About Me
+                </a>
+              </li>
+              <li>
+                <a href="#skills" className="hover:text-orange-600 transition-colors">
+                  Skills
+                </a>
+              </li>
+              <li>
+                <a href="#projects" className="hover:text-orange-600 transition-colors">
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a href="#achievements" className="hover:text-orange-600 transition-colors">
+                  Achievements
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Featured Work Column */}
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="font-display text-sm font-extrabold text-[#0F172A]">
+              Featured Work
+            </h4>
+            <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
+              {PROJECTS.slice(0, 4).map((p) => (
+                <li key={p.id}>
+                  <button
+                    onClick={() => setSelectedProject(p)}
+                    className="hover:text-orange-600 transition-colors cursor-pointer text-left"
+                  >
+                    {p.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Connect Column */}
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="font-display text-sm font-extrabold text-[#0F172A]">
+              Connect
+            </h4>
+            <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
+              <li>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="hover:text-orange-600 transition-colors break-all"
+                >
+                  {PROFILE.email}
+                </a>
+              </li>
+              <li>{PROFILE.location}</li>
+              <li className="font-semibold text-orange-600">
+                Pan India &amp; Remote
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Curved Vibrant Orange Bottom Arc */}
+        <div className="relative overflow-hidden pt-4">
+          <svg
+            viewBox="0 0 1440 70"
+            preserveAspectRatio="none"
+            className="block w-full h-10 sm:h-14 text-orange-500"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M0,64 C360,0 1080,0 1440,64 L1440,70 L0,70 Z"
+            />
+          </svg>
+          <div className="bg-orange-500 pb-4 pt-1 text-center text-xs font-semibold text-white">
+            © 2026 {PROFILE.name}. All rights reserved.
           </div>
         </div>
       </footer>
