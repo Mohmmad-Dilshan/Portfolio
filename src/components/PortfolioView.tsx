@@ -1,0 +1,964 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useInView,
+} from "framer-motion";
+import {
+  ArrowRight,
+  Award,
+  Briefcase,
+  Check,
+  Clock,
+  Code2,
+  Copy,
+  Download,
+  ExternalLink,
+  Flame,
+  Globe,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  Trophy,
+  X,
+  Zap,
+} from "lucide-react";
+import Navbar from "./Navbar";
+import ProjectMockup from "./ProjectMockup";
+import Tilt3DCard from "./Tilt3DCard";
+import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import {
+  ACHIEVEMENTS,
+  EDUCATION,
+  EXPERIENCE,
+  PROFILE,
+  PROJECTS,
+  SKILL_GROUPS,
+  type Achievement,
+  type Project,
+} from "@/data/portfolio";
+
+const TOP_SKILLS = [
+  { name: "React 19", badge: "Re", color: "text-sky-600 bg-sky-50" },
+  { name: "Next.js", badge: "N", color: "text-neutral-900 bg-neutral-100" },
+  { name: "Node.js", badge: "JS", color: "text-emerald-600 bg-emerald-50" },
+  { name: "TypeScript", badge: "TS", color: "text-blue-600 bg-blue-50" },
+  { name: "Tailwind CSS", badge: "TW", color: "text-cyan-600 bg-cyan-50" },
+  { name: "PostgreSQL", badge: "PG", color: "text-indigo-600 bg-indigo-50" },
+  { name: "MongoDB", badge: "DB", color: "text-green-600 bg-green-50" },
+  { name: "Git & Vercel", badge: "▲", color: "text-orange-600 bg-orange-50" },
+];
+
+function CountUpNumber({ target, suffix = "" }: { target: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    let start = 0;
+    const duration = 900;
+    const stepTime = 24;
+    const steps = Math.max(1, Math.floor(duration / stepTime));
+    const increment = target / steps;
+
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= target) {
+        setVal(target);
+        clearInterval(timer);
+      } else {
+        setVal(Math.floor(start));
+      }
+    }, stepTime);
+
+    return () => clearInterval(timer);
+  }, [isInView, target]);
+
+  return (
+    <span ref={ref}>
+      {val}
+      {suffix}
+    </span>
+  );
+}
+
+function AchievementIcon({ icon }: { icon: Achievement["icon"] }) {
+  switch (icon) {
+    case "trophy":
+      return <Trophy className="h-5 w-5 text-orange-500" />;
+    case "github":
+      return <GithubIcon className="h-5 w-5 text-[#0F172A]" />;
+    case "shield":
+      return <ShieldCheck className="h-5 w-5 text-emerald-600" />;
+    case "rocket":
+      return <Rocket className="h-5 w-5 text-orange-500" />;
+  }
+}
+
+export default function PortfolioView() {
+  const [showAllSkills, setShowAllSkills] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // 3D Scroll-linked parallax transforms
+  const photoY = useTransform(heroProgress, [0, 1], [0, 48]);
+  const blobY = useTransform(heroProgress, [0, 1], [0, -36]);
+  const blobRotate = useTransform(heroProgress, [0, 1], [6, 22]);
+  const badgeY = useTransform(heroProgress, [0, 1], [0, -24]);
+
+  const displayedProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 3);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      // Clipboard fallback ignored
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A] overflow-x-hidden">
+      <Navbar />
+
+      {/* ================= HERO SECTION WITH 3D SCROLL PARALLAX ================= */}
+      <section
+        ref={heroRef}
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-0"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center lg:items-end">
+          {/* Left Copy */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="lg:col-span-6 space-y-5 text-center lg:text-left pb-4 lg:pb-10"
+          >
+            <div className="flex justify-center lg:justify-start">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF0E6] border border-orange-200/70 px-3.5 py-1.5 text-xs font-semibold text-orange-600">
+                <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
+                Available for Full-Stack Roles (Jaipur &amp; Remote)
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight leading-[1.08] text-[#0F172A]">
+              Hi, I&apos;m Dilshan <span className="inline-block">👋</span>
+              <br />
+              Developer &amp;{" "}
+              <span className="text-orange-500">Founder.</span>
+            </h1>
+
+            <p className="mx-auto lg:mx-0 max-w-lg text-sm sm:text-lg text-neutral-600 leading-relaxed">
+              I build modern web experiences, scalable full-stack products, and
+              security-hardened digital solutions that help businesses grow.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 text-sm font-semibold text-white hover:bg-orange-500 transition-all shadow-md shadow-black/10 hover:scale-[1.02]"
+              >
+                View My Work
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="/cv/Mohmmad-Dilshan-CV.pdf"
+                download
+                className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] hover:border-orange-500 transition-colors shadow-sm"
+              >
+                <Download className="h-4 w-4 text-neutral-600" />
+                Download CV
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <div className="flex -space-x-2">
+                {["CB", "ST", "HP", "AI"].map((tag) => (
+                  <div
+                    key={tag}
+                    className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#FAF7F2] bg-[#0F172A] text-[9px] font-bold text-white"
+                  >
+                    {tag}
+                  </div>
+                ))}
+              </div>
+              <span className="text-xs font-medium text-neutral-500">
+                5+ live products shipped • Vande Bharatam (Adani Group) Selected
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Right Real Photo Cutout + 3D Scroll Parallax + Organic Orange Blob */}
+          <div className="lg:col-span-6 relative flex items-end justify-center min-h-[360px] sm:min-h-[440px] lg:min-h-[470px]">
+            {/* Organic Orange Blob Behind Shoulders/Torso */}
+            <motion.div
+              style={{ y: blobY, rotate: blobRotate }}
+              className="absolute bottom-2 h-64 w-64 sm:h-[320px] sm:w-[320px] lg:h-[350px] lg:w-[350px] bg-orange-500 rounded-[62%_38%_46%_54%/55%_44%_56%_45%] opacity-95 shadow-2xl shadow-orange-500/20"
+              aria-hidden="true"
+            />
+
+            {/* Clean Transparent Cutout Resting Flush at Bottom */}
+            <motion.div
+              style={{ y: photoY }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="relative z-10 flex items-end justify-center"
+            >
+              <img
+                src="/images/dilshan-cutout-v2.png"
+                alt="Mohmmad Dilshan — Full-Stack Developer & Founder"
+                className="h-[360px] sm:h-[440px] lg:h-[475px] w-auto object-contain select-none"
+              />
+            </motion.div>
+
+            {/* Handwritten Script Callout */}
+            <motion.div
+              style={{ y: badgeY }}
+              className="hidden sm:block absolute right-0 lg:-right-2 top-10 z-20 text-right pointer-events-none"
+            >
+              <Sparkles className="h-5 w-5 text-[#0F172A] ml-auto mb-0.5" />
+              <p className="font-script text-2xl sm:text-3xl font-bold leading-none text-[#0F172A] -rotate-6">
+                Build.
+                <br />
+                Innovate.
+                <br />
+                <span className="text-orange-600">Grow.</span>
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= TRUST / TECH STRIP ================= */}
+      <div className="bg-white border-y border-black/[0.06] py-5">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="text-xs font-semibold text-neutral-500">
+            Core stack &amp; platforms
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-9 text-xs sm:text-sm font-bold text-neutral-700">
+            <span>React 19</span>
+            <span>Next.js</span>
+            <span>Node.js</span>
+            <span>▲ Vercel</span>
+            <span>GitHub</span>
+            <span>Razorpay</span>
+            <span>OpenAI</span>
+          </div>
+        </div>
+      </div>
+
+      {/* ================= MAIN SECTIONS ================= */}
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-24 space-y-20 sm:space-y-24">
+        {/* ================= ABOUT ME (3-COLUMN) ================= */}
+        <motion.section
+          id="about"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="scroll-mt-24"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Workspace Photo with 3D Tilt */}
+            <div className="lg:col-span-4 relative">
+              <Tilt3DCard intensity={7}>
+                <div className="relative rounded-3xl overflow-hidden border border-black/[0.06] shadow-lg bg-white p-2">
+                  <img
+                    src="/images/workspace.jpg"
+                    alt="Developer Workspace"
+                    className="h-56 sm:h-64 w-full object-cover rounded-2xl"
+                  />
+                </div>
+              </Tilt3DCard>
+              <div className="absolute -bottom-3 right-3 sm:-right-3 rounded-2xl bg-[#FFF8F3] border border-orange-200 px-4 py-2 shadow-md -rotate-3">
+                <p className="font-script text-xl font-bold leading-tight text-[#0F172A]">
+                  Code • Dream • <span className="text-orange-500">Build</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Center Story */}
+            <div className="lg:col-span-5 space-y-4">
+              <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                About Me
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
+                Turning Ideas into Impactful{" "}
+                <span className="text-orange-500">Digital Solutions.</span>
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                {PROFILE.summary}
+              </p>
+              <div className="pt-1">
+                <a
+                  href="#experience"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
+                >
+                  Know More
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right 4 Highlights */}
+            <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 border-t lg:border-t-0 lg:border-l border-black/[0.07] pt-6 lg:pt-0 lg:pl-6">
+              <div className="flex items-start gap-3">
+                <Zap className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-sm font-bold text-[#0F172A]">
+                    Full-Stack Developer
+                  </div>
+                  <div className="text-xs text-neutral-500">
+                    (React, Next.js, Node.js)
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Rocket className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-sm font-bold text-[#0F172A]">
+                    Founder &amp; Builder
+                  </div>
+                  <div className="text-xs text-neutral-500">
+                    (CreatorBharat • Startup Mindset)
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-sm font-bold text-[#0F172A]">
+                    Security &amp; Scale Auditor
+                  </div>
+                  <div className="text-xs text-neutral-500">
+                    (RBAC, API &amp; DB Indexing)
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Flame className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-sm font-bold text-[#0F172A]">
+                    SEO / GEO / AEO
+                  </div>
+                  <div className="text-xs text-neutral-500">
+                    (Search &amp; AI Visibility)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* ================= MY SKILLS ================= */}
+        <motion.section
+          id="skills"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="scroll-mt-24 space-y-8"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-4 space-y-3">
+              <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                My Skills
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+                Technologies I Work With.
+              </h2>
+              <p className="text-sm text-neutral-600">
+                A versatile full-stack engineer with hands-on expertise across
+                frontend, backend, databases, and DevOps.
+              </p>
+              <button
+                onClick={() => setShowAllSkills((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] hover:text-orange-500 transition-colors cursor-pointer"
+              >
+                {showAllSkills ? "Show Compact Grid" : "View All Skills"}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              {TOP_SKILLS.map((skill, idx) => (
+                <motion.div
+                  key={skill.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.04 }}
+                  className="rounded-2xl border border-black/[0.06] bg-white p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
+                >
+                  <div
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl font-mono text-sm font-extrabold ${skill.color}`}
+                  >
+                    {skill.badge}
+                  </div>
+                  <span className="text-xs font-bold text-[#0F172A]">
+                    {skill.name}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {showAllSkills && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+              {SKILL_GROUPS.map((group) => (
+                <div
+                  key={group.category}
+                  className="rounded-2xl border border-black/[0.06] bg-white p-5 space-y-3 shadow-sm"
+                >
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+                    {group.category}
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg bg-[#FAF7F2] px-2.5 py-1 text-xs font-medium text-neutral-700"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </motion.section>
+
+        {/* ================= MY PROJECTS WITH 3D TILT ================= */}
+        <motion.section
+          id="projects"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="scroll-mt-24 space-y-8"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4 space-y-4">
+              <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                My Projects
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+                Some of My Featured Work.
+              </h2>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                A collection of live SaaS platforms, enterprise portals, and AI
+                voice builds shipped from zero to production.
+              </p>
+              <button
+                onClick={() => setShowAllProjects((prev) => !prev)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors cursor-pointer"
+              >
+                {showAllProjects
+                  ? "Show Top 3 Projects"
+                  : `View All Projects (${PROJECTS.length})`}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {displayedProjects.map((project, idx) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20, rotateX: 8 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.07, duration: 0.45 }}
+                >
+                  <Tilt3DCard
+                    intensity={8}
+                    onClick={() => setSelectedProject(project)}
+                    className="group h-full rounded-3xl border border-black/[0.06] bg-white p-3.5 shadow-sm hover:shadow-xl transition-shadow cursor-pointer flex flex-col justify-between"
+                  >
+                    <ProjectMockup id={project.id} />
+                    <div className="px-1.5 pt-3 pb-1 space-y-1">
+                      <h3 className="text-sm font-extrabold text-[#0F172A] group-hover:text-orange-500 transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-neutral-500 line-clamp-2">
+                        {project.tagline}
+                      </p>
+                    </div>
+                  </Tilt3DCard>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </motion.section>
+
+        {/* ================= DARK "MY JOURNEY IN NUMBERS" BANNER ================= */}
+        <motion.section
+          initial={{ opacity: 0, scale: 0.97 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="relative overflow-hidden rounded-3xl bg-[#0F172A] px-6 sm:px-10 py-10 text-white shadow-xl"
+        >
+          <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-orange-500/25 blur-3xl" />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
+                My Journey
+                <br />
+                <span className="text-orange-400">in Numbers.</span>
+              </h2>
+            </div>
+
+            <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-6">
+              <div className="space-y-1 border-l border-white/10 pl-4">
+                <Rocket className="h-5 w-5 text-orange-400 mb-2" />
+                <div className="text-2xl sm:text-3xl font-extrabold">
+                  <CountUpNumber target={5} suffix="+" />
+                </div>
+                <div className="text-xs text-slate-400">
+                  Live Products Shipped
+                </div>
+              </div>
+              <div className="space-y-1 border-l border-white/10 pl-4">
+                <Code2 className="h-5 w-5 text-orange-400 mb-2" />
+                <div className="text-2xl sm:text-3xl font-extrabold">
+                  <CountUpNumber target={18} suffix="+" />
+                </div>
+                <div className="text-xs text-slate-400">
+                  Public GitHub Repos
+                </div>
+              </div>
+              <div className="space-y-1 border-l border-white/10 pl-4">
+                <Award className="h-5 w-5 text-orange-400 mb-2" />
+                <div className="text-2xl sm:text-3xl font-extrabold">
+                  Pull Shark ×3
+                </div>
+                <div className="text-xs text-slate-400">
+                  YOLO &amp; Quickdraw Badges
+                </div>
+              </div>
+              <div className="space-y-1 border-l border-white/10 pl-4">
+                <Trophy className="h-5 w-5 text-orange-400 mb-2" />
+                <div className="text-xl sm:text-2xl font-extrabold">
+                  Vande Bharatam
+                </div>
+                <div className="text-xs text-slate-400">
+                  Adani Group Selected
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* ================= ACHIEVEMENTS ================= */}
+        <motion.section
+          id="achievements"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="scroll-mt-24 space-y-8"
+        >
+          <div>
+            <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+              Achievements &amp; Recognition
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mt-2">
+              Milestones &amp;{" "}
+              <span className="text-orange-500">Proof of Work.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {ACHIEVEMENTS.map((ach) => (
+              <Tilt3DCard
+                key={ach.title}
+                intensity={5}
+                className="rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm hover:shadow-lg transition-shadow space-y-3"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="rounded-2xl bg-[#FFF0E6] p-3">
+                      <AchievementIcon icon={ach.icon} />
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+                        {ach.organization}
+                      </p>
+                      <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                        {ach.title}
+                      </h3>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-[#FAF7F2] border border-black/[0.06] px-3 py-1 text-[11px] font-semibold text-orange-600 shrink-0">
+                    {ach.badge}
+                  </span>
+                </div>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                  {ach.description}
+                </p>
+              </Tilt3DCard>
+            ))}
+          </div>
+        </motion.section>
+
+        {/* ================= EXPERIENCE & EDUCATION ================= */}
+        <motion.section
+          id="experience"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="scroll-mt-24 space-y-8"
+        >
+          <div>
+            <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+              Experience &amp; Education
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mt-2">
+              Where I&apos;ve <span className="text-orange-500">Worked.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {EXPERIENCE.map((exp) => (
+              <div
+                key={`${exp.company}-${exp.role}`}
+                className="rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm space-y-3"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="rounded-xl bg-[#FAF7F2] p-2.5 text-orange-500">
+                      <Briefcase className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#0F172A]">
+                        {exp.role}
+                      </h3>
+                      <p className="text-xs font-semibold text-orange-600">
+                        {exp.company}
+                        {exp.location ? ` • ${exp.location}` : ""}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-[#FAF7F2] px-2.5 py-1 font-mono text-[10px] font-semibold text-neutral-600 shrink-0">
+                    {exp.period}
+                  </span>
+                </div>
+
+                <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-600 list-disc list-inside marker:text-orange-500">
+                  {exp.highlights.map((h) => (
+                    <li key={h} className="leading-relaxed">
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {/* Education Card */}
+            <div className="rounded-3xl border border-orange-200 bg-[#FFF8F3] p-6 shadow-sm flex flex-col justify-between space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="rounded-xl bg-orange-500 p-2.5 text-white">
+                  <GraduationCap className="h-5 w-5" />
+                </div>
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-orange-600 font-semibold">
+                    Education
+                  </span>
+                  <h3 className="text-lg font-extrabold text-[#0F172A]">
+                    {EDUCATION.degree}
+                  </h3>
+                  <p className="text-sm text-neutral-600">
+                    {EDUCATION.university}
+                  </p>
+                </div>
+              </div>
+              <div className="font-mono text-xs font-bold text-orange-600">
+                Expected Graduation: {EDUCATION.graduation}
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* ================= GET IN TOUCH (3-COLUMN + 3D ROCKET CARD) ================= */}
+        <motion.section
+          id="contact"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="scroll-mt-24"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left CTA */}
+            <div className="lg:col-span-4 space-y-4">
+              <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                Get In Touch
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
+                Let&apos;s Build Something Great{" "}
+                <span className="text-orange-500">Together.</span>
+              </h2>
+              <p className="text-sm text-neutral-600">
+                Have a role, startup, or product in mind? Let&apos;s discuss how
+                we can turn your ideas into reality.
+              </p>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
+              >
+                Contact Me
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            {/* Center Contact Info Rows */}
+            <div className="lg:col-span-4 space-y-5">
+              <button
+                onClick={handleCopyEmail}
+                className="flex items-center gap-3.5 text-left group cursor-pointer"
+              >
+                <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm group-hover:border-orange-400">
+                  <Mail className="h-4 w-4 text-orange-500" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-neutral-400">
+                    Email
+                  </div>
+                  <div className="text-sm font-bold text-[#0F172A]">
+                    {copiedEmail ? "Copied to clipboard!" : PROFILE.email}
+                  </div>
+                </div>
+              </button>
+
+              <div className="flex items-center gap-3.5">
+                <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm">
+                  <MapPin className="h-4 w-4 text-orange-500" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-neutral-400">
+                    Location
+                  </div>
+                  <div className="text-sm font-bold text-[#0F172A]">
+                    {PROFILE.location}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5">
+                <div className="rounded-xl bg-white border border-black/[0.06] p-3 text-[#0F172A] shadow-sm">
+                  <Clock className="h-4 w-4 text-orange-500" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-neutral-400">
+                    Availability
+                  </div>
+                  <div className="text-sm font-bold text-[#0F172A]">
+                    Jaipur &amp; Remote Roles
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Tilted 3D Rocket Card */}
+            <div className="lg:col-span-4 flex justify-center">
+              <Tilt3DCard intensity={10} className="w-full max-w-[320px]">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="relative block w-full h-52 rounded-3xl bg-[#0F172A] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-300 group"
+                >
+                  <img
+                    src="/images/rocket-connect.jpg"
+                    alt="Let's Connect"
+                    className="absolute inset-0 h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="relative z-10 p-6 h-full flex flex-col justify-between bg-gradient-to-r from-[#0F172A]/85 via-[#0F172A]/30 to-transparent">
+                    <p className="font-script text-3xl font-bold text-white leading-tight -rotate-3">
+                      Let&apos;s
+                      <br />
+                      <span className="text-orange-400">Connect!</span>
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
+                      Start a conversation <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </a>
+              </Tilt3DCard>
+            </div>
+          </div>
+        </motion.section>
+      </main>
+
+      {/* ================= DARK FOOTER ================= */}
+      <footer className="bg-[#0F172A] text-white py-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white font-extrabold text-xs">
+              MD
+            </div>
+            <div>
+              <div className="text-sm font-bold">Mohmmad Dilshan</div>
+              <div className="text-[11px] text-slate-400">
+                Developer • Founder
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-300">
+            <a href="#" className="hover:text-orange-400 transition-colors">
+              Home
+            </a>
+            <a href="#about" className="hover:text-orange-400 transition-colors">
+              About
+            </a>
+            <a
+              href="#projects"
+              className="hover:text-orange-400 transition-colors"
+            >
+              Projects
+            </a>
+            <a
+              href="#achievements"
+              className="hover:text-orange-400 transition-colors"
+            >
+              Achievements
+            </a>
+            <a
+              href="#contact"
+              className="hover:text-orange-400 transition-colors"
+            >
+              Contact
+            </a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="rounded-full bg-white/10 p-2 text-white hover:bg-orange-500 transition-colors"
+            >
+              <GithubIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.socials.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="rounded-full bg-white/10 p-2 text-white hover:bg-orange-500 transition-colors"
+            >
+              <LinkedinIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.socials.website}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Website"
+              className="rounded-full bg-white/10 p-2 text-white hover:bg-orange-500 transition-colors"
+            >
+              <Globe className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* ================= CASE STUDY MODAL ================= */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-xl rounded-3xl border border-black/10 bg-white p-6 sm:p-8 shadow-2xl space-y-5"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="rounded-full bg-[#FFF0E6] px-2.5 py-1 text-[11px] font-semibold text-orange-600">
+                    {selectedProject.category}
+                  </span>
+                  <h3 className="text-2xl font-extrabold text-[#0F172A] mt-2">
+                    {selectedProject.title}
+                  </h3>
+                  <p className="text-sm text-neutral-500 mt-0.5">
+                    {selectedProject.tagline}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="rounded-full border border-black/10 p-2 text-neutral-500 hover:text-black cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <ProjectMockup id={selectedProject.id} />
+
+              <p className="text-sm leading-relaxed text-neutral-600">
+                {selectedProject.description}
+              </p>
+
+              <ul className="space-y-1.5 text-sm text-neutral-700 list-disc list-inside marker:text-orange-500">
+                {selectedProject.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-3 pt-3 border-t border-black/[0.06]">
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
+                  >
+                    Visit Live Site
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                {selectedProject.githubUrl && (
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-black/15 px-5 py-2.5 text-xs font-semibold text-[#0F172A] hover:border-orange-500 transition-colors"
+                  >
+                    <GithubIcon className="h-3.5 w-3.5" />
+                    View Code
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
