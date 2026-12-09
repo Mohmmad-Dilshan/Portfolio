@@ -40,6 +40,7 @@ import ProjectMockup from "./ProjectMockup";
 import Tilt3DCard from "./Tilt3DCard";
 import HeroAmbient3D from "./HeroAmbient3D";
 import TactileEffects from "./TactileEffects";
+import IntroLoader from "./IntroLoader";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { AppleWaveIcon, SkillBrandIcon } from "./TechIcons";
 import {
@@ -215,6 +216,7 @@ export default function PortfolioView() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A] overflow-x-clip">
+      <IntroLoader />
       <TactileEffects />
       <Navbar />
 
