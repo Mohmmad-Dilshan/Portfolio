@@ -506,66 +506,62 @@ export default function PortfolioView() {
           className="scroll-mt-24 pt-4"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            {/* Left/Center: About Me Card with 3D Cartoon Character Attached to Outside Edge */}
-            <div className="lg:col-span-8 relative lg:pl-14">
-              {/* Soft 3D Ground Shadow & Floating 3D Character Attached on Left Edge */}
-              <motion.div
-                animate={{
-                  y: [0, -7, 0],
-                  rotate: [-1, 1.5, -1],
-                }}
-                transition={{
-                  duration: 4.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                whileHover={{ scale: 1.05, rotate: 2 }}
-                className="relative mx-auto lg:mx-0 lg:absolute lg:-left-2 lg:bottom-0 z-20 flex flex-col items-center pointer-events-auto cursor-pointer -mb-6 lg:mb-0 w-fit"
-              >
-                <div className="relative flex flex-col items-center">
-                  <img
-                    src="/images/dilshan-chibi.png"
-                    alt="Mohmmad Dilshan 3D Character"
-                    className="h-52 sm:h-60 lg:h-[305px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.22)] select-none"
-                  />
-                  {/* Soft 3D Floor Shadow */}
-                  <div className="h-3 w-28 rounded-full bg-[#0F172A]/20 blur-md -mt-2" />
-                </div>
-              </motion.div>
-
-              {/* Main About Me Card */}
-              <Tilt3DCard intensity={4}>
-                <div className="rounded-3xl border border-black/[0.06] bg-white pt-10 pb-6 px-6 sm:p-8 lg:pl-36 shadow-[0_16px_45px_rgba(15,23,42,0.06)] flex flex-col justify-between space-y-5">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
-                        About Me
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold text-neutral-400">
-                        @Mohmmad-Dilshan
-                      </span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
-                      Turning Ideas into Impactful{" "}
-                      <span className="text-orange-500">Digital Solutions.</span>
-                    </h2>
-                    <p className="text-sm text-neutral-600 leading-relaxed">
-                      {PROFILE.summary}
-                    </p>
+            {/* Left/Center: About Me Card with 3D Character Inside Beside Text */}
+            <div className="lg:col-span-8">
+              <Tilt3DCard intensity={4} className="h-full">
+                <div className="h-full rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8 shadow-[0_16px_45px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                  {/* 3D Character Inside Card Beside Text */}
+                  <div className="sm:col-span-4 relative flex flex-col items-center justify-center rounded-2xl bg-[#FFF4EC] py-4 px-2 overflow-hidden">
+                    <div
+                      className="pointer-events-none absolute h-36 w-36 rounded-full bg-orange-500/15 blur-xl"
+                      aria-hidden="true"
+                    />
+                    <motion.img
+                      src="/images/dilshan-chibi.png"
+                      alt="Mohmmad Dilshan 3D Character"
+                      animate={{ y: [0, -6, 0] }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="relative z-10 h-52 sm:h-64 w-auto object-contain drop-shadow-[0_14px_22px_rgba(15,23,42,0.18)] select-none"
+                    />
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <a
-                      href="#experience"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
-                    >
-                      Explore Experience
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8F3] border border-orange-200 px-3.5 py-2 text-[11px] font-bold text-orange-600">
-                      <Flame className="h-3.5 w-3.5" />
-                      SEO / GEO / AEO
-                    </span>
+                  {/* Text Content Right Beside Character */}
+                  <div className="sm:col-span-8 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                          About Me
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold text-neutral-400">
+                          @Mohmmad-Dilshan
+                        </span>
+                      </div>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
+                        Turning Ideas into Impactful{" "}
+                        <span className="text-orange-500">Digital Solutions.</span>
+                      </h2>
+                      <p className="text-sm text-neutral-600 leading-relaxed">
+                        {PROFILE.summary}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <a
+                        href="#experience"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
+                      >
+                        Explore Experience
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8F3] border border-orange-200 px-3.5 py-2 text-[11px] font-bold text-orange-600">
+                        <Flame className="h-3.5 w-3.5" />
+                        SEO / GEO / AEO
+                      </span>
+                    </div>
                   </div>
                 </div>
               </Tilt3DCard>
