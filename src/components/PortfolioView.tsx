@@ -506,34 +506,36 @@ export default function PortfolioView() {
           className="scroll-mt-24 pt-4"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            {/* Left/Center: About Me Card with 3D Cartoon Character Attached to its Edge */}
-            <div className="lg:col-span-8 relative">
+            {/* Left/Center: About Me Card with 3D Cartoon Character Attached to Outside Edge */}
+            <div className="lg:col-span-8 relative lg:pl-14">
               {/* Soft 3D Ground Shadow & Floating 3D Character Attached on Left Edge */}
               <motion.div
                 animate={{
-                  y: [0, -8, 0],
-                  rotate: [-1.5, 1.5, -1.5],
+                  y: [0, -7, 0],
+                  rotate: [-1, 1.5, -1],
                 }}
                 transition={{
                   duration: 4.5,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                whileHover={{ scale: 1.06, rotate: 2 }}
-                className="relative mx-auto lg:mx-0 lg:absolute lg:-left-10 lg:-bottom-4 z-20 flex flex-col items-center pointer-events-auto cursor-pointer mb-[-28px] lg:mb-0"
+                whileHover={{ scale: 1.05, rotate: 2 }}
+                className="relative mx-auto lg:mx-0 lg:absolute lg:-left-2 lg:bottom-0 z-20 flex flex-col items-center pointer-events-auto cursor-pointer -mb-6 lg:mb-0 w-fit"
               >
-                <img
-                  src="/images/dilshan-chibi.png"
-                  alt="Mohmmad Dilshan 3D Character"
-                  className="h-56 sm:h-64 lg:h-[310px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.22)] select-none"
-                />
-                {/* Soft 3D Floor Shadow */}
-                <div className="hidden lg:block h-3 w-32 rounded-full bg-[#0F172A]/15 blur-md -mt-2" />
+                <div className="relative flex flex-col items-center">
+                  <img
+                    src="/images/dilshan-chibi.png"
+                    alt="Mohmmad Dilshan 3D Character"
+                    className="h-52 sm:h-60 lg:h-[305px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.22)] select-none"
+                  />
+                  {/* Soft 3D Floor Shadow */}
+                  <div className="h-3 w-28 rounded-full bg-[#0F172A]/20 blur-md -mt-2" />
+                </div>
               </motion.div>
 
-              {/* Main About Me Card (Padded on left on desktop so character leans right onto it) */}
+              {/* Main About Me Card */}
               <Tilt3DCard intensity={4}>
-                <div className="rounded-3xl border border-black/[0.06] bg-white pt-10 pb-6 px-6 sm:p-8 lg:pl-52 shadow-[0_16px_45px_rgba(15,23,42,0.06)] flex flex-col justify-between space-y-5">
+                <div className="rounded-3xl border border-black/[0.06] bg-white pt-10 pb-6 px-6 sm:p-8 lg:pl-36 shadow-[0_16px_45px_rgba(15,23,42,0.06)] flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
