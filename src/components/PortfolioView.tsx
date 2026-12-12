@@ -37,12 +37,15 @@ import {
 } from "lucide-react";
 import Navbar from "./Navbar";
 import ProjectMockup from "./ProjectMockup";
+import ProjectShowcase from "./ProjectShowcase";
+import TechDock from "./TechDock";
 import Tilt3DCard from "./Tilt3DCard";
 import HeroAmbient3D from "./HeroAmbient3D";
 import TactileEffects from "./TactileEffects";
 import IntroLoader from "./IntroLoader";
+import Lenis from "lenis";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import { AppleWaveIcon, SkillBrandIcon } from "./TechIcons";
+import { AppleWaveIcon } from "./TechIcons";
 import {
   ACHIEVEMENTS,
   EDUCATION,
@@ -63,6 +66,12 @@ const TOP_SKILLS = [
   { name: "PostgreSQL", badge: "PG", color: "text-indigo-600 bg-indigo-50" },
   { name: "MongoDB", badge: "DB", color: "text-green-600 bg-green-50" },
   { name: "Git & Vercel", badge: "▲", color: "text-orange-600 bg-orange-50" },
+];
+
+const FOCUS_PHRASES = [
+  "CreatorBharat (Adani Selected)",
+  "Security-Hardened APIs",
+  "Voice AI & Next.js Systems",
 ];
 
 function CountUpNumber({ target, suffix = "" }: { target: number; suffix?: string }) {
@@ -114,9 +123,10 @@ function AchievementIcon({ icon }: { icon: Achievement["icon"] }) {
 
 export default function PortfolioView() {
   const [showAllSkills, setShowAllSkills] = useState(false);
-  const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [consoleTab, setConsoleTab] = useState<"whoami" | "audit" | "startup">("whoami");
+  const [focusIdx, setFocusIdx] = useState(0);
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -126,6 +136,33 @@ export default function PortfolioView() {
   const [formSent, setFormSent] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
+
+  // Buttery smooth Lenis inertial scrolling
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
+  // Morphing Hero focus ticker
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setFocusIdx((prev) => (prev + 1) % FOCUS_PHRASES.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setShowTopBtn(window.scrollY > 520);
@@ -202,8 +239,6 @@ export default function PortfolioView() {
       setFormSending(false);
     }
   };
-
-  const displayedProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 3);
 
   const handleCopyEmail = async () => {
     try {
@@ -307,13 +342,21 @@ export default function PortfolioView() {
               transition={{ duration: 0.45, delay: 0.62 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2"
             >
-              <div className="inline-flex items-center gap-2 rounded-xl border border-black/[0.08] bg-white/90 px-3.5 py-2 font-mono text-[11px] text-neutral-700 shadow-sm">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-black/[0.08] bg-white/90 px-3.5 py-2 font-mono text-[11px] text-neutral-700 shadow-sm min-w-[260px]">
                 <Terminal className="h-3.5 w-3.5 text-orange-500 shrink-0" />
-                <span>
-                  shipping:{" "}
-                  <strong className="text-[#0F172A]">CreatorBharat</strong> •{" "}
-                  <strong className="text-[#0F172A]">SnapTech</strong> • Voice AI
-                </span>
+                <span className="text-neutral-400">shipping:</span>
+                <AnimatePresence mode="wait">
+                  <motion.strong
+                    key={FOCUS_PHRASES[focusIdx]}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.25 }}
+                    className="text-[#0F172A]"
+                  >
+                    {FOCUS_PHRASES[focusIdx]}
+                  </motion.strong>
+                </AnimatePresence>
               </div>
             </motion.div>
           </div>
@@ -501,52 +544,64 @@ export default function PortfolioView() {
               </div>
             </div>
 
-            {/* Right 4 Highlights */}
-            <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 border-t lg:border-t-0 lg:border-l border-black/[0.07] pt-6 lg:pt-0 lg:pl-6">
-              <div className="flex items-start gap-3">
-                <Zap className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-sm font-bold text-[#0F172A]">
-                    Full-Stack Developer
-                  </div>
-                  <div className="text-xs text-neutral-500">
-                    (React, Next.js, Node.js)
-                  </div>
+            {/* Right Interactive Founder Console */}
+            <div className="lg:col-span-3 rounded-2xl bg-[#0F172A] p-4 text-white shadow-xl space-y-3">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <div className="flex gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-rose-400" />
+                  <span className="h-2 w-2 rounded-full bg-amber-400" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                </div>
+                <div className="flex gap-1">
+                  {(
+                    [
+                      { id: "whoami", label: "bio" },
+                      { id: "audit", label: "audit" },
+                      { id: "startup", label: "win" },
+                    ] as const
+                  ).map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setConsoleTab(t.id)}
+                      className={`rounded-md px-2 py-0.5 font-mono text-[10px] cursor-pointer transition-colors ${
+                        consoleTab === t.id
+                          ? "bg-orange-500 text-white font-bold"
+                          : "text-slate-400 hover:text-white"
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <Rocket className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-sm font-bold text-[#0F172A]">
-                    Founder &amp; Builder
-                  </div>
-                  <div className="text-xs text-neutral-500">
-                    (CreatorBharat • Startup Mindset)
-                  </div>
+
+              {consoleTab === "whoami" && (
+                <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
+                  <p className="text-orange-400">$ whoami</p>
+                  <p>• Senior Dev @ SnapTech</p>
+                  <p>• Founder @ CreatorBharat</p>
+                  <p>• React / Next.js / Node.js</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-sm font-bold text-[#0F172A]">
-                    Security &amp; Scale Auditor
-                  </div>
-                  <div className="text-xs text-neutral-500">
-                    (RBAC, API &amp; DB Indexing)
-                  </div>
+              )}
+
+              {consoleTab === "audit" && (
+                <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
+                  <p className="text-emerald-400">$ security-audit --pass</p>
+                  <p>• Unauth API routes fixed</p>
+                  <p>• RBAC 4-tier architecture</p>
+                  <p>• DB indexing &amp; pagination</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Flame className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-sm font-bold text-[#0F172A]">
-                    SEO / GEO / AEO
-                  </div>
-                  <div className="text-xs text-neutral-500">
-                    (Search &amp; AI Visibility)
-                  </div>
+              )}
+
+              {consoleTab === "startup" && (
+                <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
+                  <p className="text-orange-400">$ milestones</p>
+                  <p>• Vande Bharatam (Adani)</p>
+                  <p>• Pull Shark ×3 • YOLO</p>
+                  <p>• SEO / GEO / AEO Expert</p>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </motion.section>
@@ -581,22 +636,8 @@ export default function PortfolioView() {
               </button>
             </div>
 
-            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              {TOP_SKILLS.map((skill) => (
-                <div
-                  key={skill.name}
-                  className="rounded-2xl border border-black/[0.06] bg-white p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
-                >
-                  <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-[18px] shadow-sm border border-black/[0.04] ${skill.color}`}
-                  >
-                    <SkillBrandIcon name={skill.name} />
-                  </div>
-                  <span className="text-xs font-bold text-[#0F172A]">
-                    {skill.name}
-                  </span>
-                </div>
-              ))}
+            <div className="lg:col-span-8">
+              <TechDock skills={TOP_SKILLS} />
             </div>
           </div>
 
@@ -626,60 +667,31 @@ export default function PortfolioView() {
           )}
         </motion.section>
 
-        {/* ================= MY PROJECTS WITH 3D TILT ================= */}
+        {/* ================= MY PROJECTS (STICKY INTERACTIVE SHOWCASE) ================= */}
         <motion.section
           id="projects"
           initial={{ y: 18 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.4 }}
-          className="scroll-mt-24 space-y-8"
+          className="scroll-mt-24 space-y-10"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
               <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
                 My Projects
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
-                Some of My Featured Work.
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+                Interactive <span className="text-orange-500">Case Studies.</span>
               </h2>
-              <p className="text-sm text-neutral-600 leading-relaxed">
-                A collection of live SaaS platforms, enterprise portals, and AI
-                voice builds shipped from zero to production.
-              </p>
-              <button
-                onClick={() => setShowAllProjects((prev) => !prev)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors cursor-pointer"
-              >
-                {showAllProjects
-                  ? "Show Top 3 Projects"
-                  : `View All Projects (${PROJECTS.length})`}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
             </div>
-
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {displayedProjects.map((project) => (
-                <div key={project.id}>
-                  <Tilt3DCard
-                    intensity={8}
-                    onClick={() => setSelectedProject(project)}
-                    className="group h-full rounded-3xl border border-black/[0.06] bg-white p-3.5 shadow-sm hover:shadow-xl transition-shadow cursor-pointer flex flex-col justify-between"
-                  >
-                    <ProjectMockup id={project.id} />
-                    <div className="px-1.5 pt-3 pb-1 space-y-1">
-                      <h3 className="text-sm font-extrabold text-[#0F172A] group-hover:text-orange-500 transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs text-neutral-500 line-clamp-2">
-                        {project.tagline}
-                      </p>
-                    </div>
-                  </Tilt3DCard>
-                </div>
-              ))}
-            </div>
+            <p className="text-xs sm:text-sm text-neutral-600 max-w-sm">
+              Scroll through live flagship builds — click the simulators inside
+              each card or open the full breakdown.
+            </p>
           </div>
+
+          <ProjectShowcase onSelectProject={setSelectedProject} />
         </motion.section>
 
         {/* ================= DARK "MY JOURNEY IN NUMBERS" BANNER ================= */}
