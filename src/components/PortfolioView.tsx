@@ -525,7 +525,7 @@ export default function PortfolioView() {
                     />
                   </div>
 
-                  {/* Text Content (Mobile pairs Heading + 3D Character side-by-side) */}
+                  {/* Text Content (Desktop unchanged; Mobile has full-width heading + summary/character row) */}
                   <div className="sm:col-span-8 flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -537,12 +537,15 @@ export default function PortfolioView() {
                         </span>
                       </div>
 
-                      {/* Mobile: Heading + Compact 3D Character Side-by-Side */}
-                      <div className="flex sm:block items-center justify-between gap-3">
-                        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight flex-1">
-                          Turning Ideas into Impactful{" "}
-                          <span className="text-orange-500">Digital Solutions.</span>
-                        </h2>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
+                        Turning Ideas into Impactful{" "}
+                        <span className="text-orange-500">Digital Solutions.</span>
+                      </h2>
+
+                      <div className="flex items-center gap-3 sm:block">
+                        <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed flex-1">
+                          {PROFILE.summary}
+                        </p>
                         <motion.img
                           src="/images/dilshan-chibi.png"
                           alt="Mohmmad Dilshan 3D Character"
@@ -555,10 +558,6 @@ export default function PortfolioView() {
                           className="sm:hidden h-36 w-auto object-contain drop-shadow-[0_10px_16px_rgba(15,23,42,0.16)] shrink-0 select-none"
                         />
                       </div>
-
-                      <p className="text-sm text-neutral-600 leading-relaxed">
-                        {PROFILE.summary}
-                      </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 pt-1">
