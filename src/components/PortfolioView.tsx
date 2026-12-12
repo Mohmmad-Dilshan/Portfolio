@@ -493,66 +493,102 @@ export default function PortfolioView() {
 
       {/* ================= MAIN SECTIONS ================= */}
       <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-24 space-y-20 sm:space-y-24">
-        {/* ================= ABOUT ME (3-COLUMN) ================= */}
+        {/* ================= ABOUT ME (ASYMMETRIC BENTO GRID) ================= */}
         <motion.section
           id="about"
           initial={{ y: 18 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.4 }}
-          className="scroll-mt-24"
+          className="scroll-mt-24 space-y-5"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Workspace Photo with 3D Tilt */}
-            <div className="lg:col-span-4 relative">
-              <Tilt3DCard intensity={7}>
-                <div className="relative rounded-3xl overflow-hidden border border-black/[0.06] shadow-lg bg-white p-2">
-                  <img
-                    src="/images/workspace.jpg"
-                    alt="Developer Workspace"
-                    className="h-56 sm:h-64 w-full object-cover rounded-2xl"
-                  />
-                </div>
-              </Tilt3DCard>
-              <div className="absolute -bottom-3 right-3 sm:-right-3 rounded-2xl bg-[#FFF8F3] border border-orange-200 px-4 py-2 shadow-md -rotate-3">
-                <p className="font-script text-xl font-bold leading-tight text-[#0F172A]">
-                  Code • Dream • <span className="text-orange-500">Build</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* Top-Left: Editorial Story + 2 Engineering Pillars */}
+            <div className="lg:col-span-7 rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                  About Me
+                </span>
+                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
+                  Turning Ideas into Impactful{" "}
+                  <span className="text-orange-500">Digital Solutions.</span>
+                </h2>
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                  {PROFILE.summary}
                 </p>
               </div>
-            </div>
 
-            {/* Center Story */}
-            <div className="lg:col-span-5 space-y-4">
-              <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
-                About Me
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
-                Turning Ideas into Impactful{" "}
-                <span className="text-orange-500">Digital Solutions.</span>
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                {PROFILE.summary}
-              </p>
-              <div className="pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div className="rounded-2xl bg-[#FAF7F2] border border-black/[0.05] p-4 space-y-1">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
+                    <Zap className="h-4 w-4 text-orange-500" />
+                    End-to-End Products
+                  </div>
+                  <p className="text-xs text-neutral-500">
+                    DB schema, REST APIs, Razorpay billing &amp; cloud deploy.
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-[#FAF7F2] border border-black/[0.05] p-4 space-y-1">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
+                    <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                    Security &amp; SEO/GEO/AEO
+                  </div>
+                  <p className="text-xs text-neutral-500">
+                    RBAC hardening, DB indexing &amp; AI-search visibility.
+                  </p>
+                </div>
+              </div>
+
+              <div>
                 <a
                   href="#experience"
                   className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
                 >
-                  Know More
+                  Explore Experience
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
 
-            {/* Right Interactive Founder Console */}
-            <div className="lg:col-span-3 rounded-2xl bg-[#0F172A] p-4 text-white shadow-xl space-y-3">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <div className="flex gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-rose-400" />
-                  <span className="h-2 w-2 rounded-full bg-amber-400" />
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            {/* Top-Right: 3D-Tilt Workspace Photo Card */}
+            <div className="lg:col-span-5">
+              <Tilt3DCard intensity={7} className="h-full">
+                <div className="relative h-full min-h-[280px] sm:min-h-[340px] rounded-3xl overflow-hidden border border-black/[0.06] shadow-md bg-white p-2 flex flex-col">
+                  <img
+                    src="/images/workspace.jpg"
+                    alt="Developer Workspace"
+                    className="h-full w-full flex-1 object-cover rounded-2xl"
+                  />
+                  <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-2 rounded-2xl bg-[#0F172A]/85 backdrop-blur-md px-4 py-3 text-white shadow-lg">
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-orange-400">
+                        Workspace // Bhilwara, IN
+                      </div>
+                      <div className="text-xs font-bold">
+                        Code • Dream • Build
+                      </div>
+                    </div>
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                  </div>
                 </div>
-                <div className="flex gap-1">
+              </Tilt3DCard>
+            </div>
+          </div>
+
+          {/* Bottom Row: Interactive Terminal + 4-Tile Founder Highlights */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* Bottom-Left: Sleek macOS-Framed Interactive Terminal */}
+            <div className="lg:col-span-6 rounded-3xl bg-[#0F172A] p-6 text-white shadow-xl flex flex-col justify-between space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                  <span className="ml-2 font-mono text-[11px] text-slate-400">
+                    dilshan — zsh
+                  </span>
+                </div>
+                <div className="flex gap-1.5">
                   {(
                     [
                       { id: "whoami", label: "bio" },
@@ -564,10 +600,10 @@ export default function PortfolioView() {
                       key={t.id}
                       type="button"
                       onClick={() => setConsoleTab(t.id)}
-                      className={`rounded-md px-2 py-0.5 font-mono text-[10px] cursor-pointer transition-colors ${
+                      className={`rounded-lg px-2.5 py-1 font-mono text-[11px] cursor-pointer transition-colors ${
                         consoleTab === t.id
                           ? "bg-orange-500 text-white font-bold"
-                          : "text-slate-400 hover:text-white"
+                          : "bg-white/5 text-slate-400 hover:text-white"
                       }`}
                     >
                       {t.label}
@@ -577,31 +613,90 @@ export default function PortfolioView() {
               </div>
 
               {consoleTab === "whoami" && (
-                <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
-                  <p className="text-orange-400">$ whoami</p>
-                  <p>• Senior Dev @ SnapTech</p>
-                  <p>• Founder @ CreatorBharat</p>
-                  <p>• React / Next.js / Node.js</p>
+                <div className="font-mono text-xs sm:text-sm space-y-2 text-slate-300">
+                  <p className="text-orange-400">$ whoami --full</p>
+                  <p>• Senior Developer @ SnapTech Digital</p>
+                  <p>• Founder &amp; Architect @ CreatorBharat</p>
+                  <p>• Stack: React 19, Next.js, Node.js, PostgreSQL</p>
                 </div>
               )}
 
               {consoleTab === "audit" && (
-                <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
-                  <p className="text-emerald-400">$ security-audit --pass</p>
-                  <p>• Unauth API routes fixed</p>
-                  <p>• RBAC 4-tier architecture</p>
-                  <p>• DB indexing &amp; pagination</p>
+                <div className="font-mono text-xs sm:text-sm space-y-2 text-slate-300">
+                  <p className="text-emerald-400">$ security-audit --verify</p>
+                  <p>• Unauthenticated API routes locked</p>
+                  <p>• 4-Tier RBAC (SuperAdmin / HOD / Mgr / Emp)</p>
+                  <p>• Pagination &amp; database indexing optimized</p>
                 </div>
               )}
 
               {consoleTab === "startup" && (
-                <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
-                  <p className="text-orange-400">$ milestones</p>
-                  <p>• Vande Bharatam (Adani)</p>
-                  <p>• Pull Shark ×3 • YOLO</p>
-                  <p>• SEO / GEO / AEO Expert</p>
+                <div className="font-mono text-xs sm:text-sm space-y-2 text-slate-300">
+                  <p className="text-orange-400">$ milestones --list</p>
+                  <p>• Selected in Vande Bharatam (Adani Group)</p>
+                  <p>• GitHub Pull Shark ×3 • YOLO • Quickdraw</p>
+                  <p>• SEO / GEO / AEO Search &amp; AI Visibility</p>
                 </div>
               )}
+            </div>
+
+            {/* Bottom-Right: 2x2 Crisp Bento Capability Tiles */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm flex flex-col justify-between space-y-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FFF0E6] text-orange-500">
+                  <Code2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-extrabold text-[#0F172A]">
+                    Full-Stack Architecture
+                  </h3>
+                  <p className="text-xs text-neutral-500 mt-0.5">
+                    React 19, Next.js, Node.js &amp; SQL/NoSQL systems.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm flex flex-col justify-between space-y-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FFF0E6] text-orange-500">
+                  <Rocket className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-extrabold text-[#0F172A]">
+                    Founder Mindset
+                  </h3>
+                  <p className="text-xs text-neutral-500 mt-0.5">
+                    Built CreatorBharat solo from idea to live Razorpay SaaS.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm flex flex-col justify-between space-y-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-extrabold text-[#0F172A]">
+                    Security Hardening
+                  </h3>
+                  <p className="text-xs text-neutral-500 mt-0.5">
+                    Auditing secrets, input validation &amp; API auth.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-orange-200 bg-[#FFF8F3] p-5 shadow-sm flex flex-col justify-between space-y-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-500 text-white">
+                  <Flame className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-extrabold text-[#0F172A]">
+                    SEO / GEO / AEO
+                  </h3>
+                  <p className="text-xs text-neutral-600 mt-0.5">
+                    Ranking products on Google &amp; AI answer engines.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </motion.section>
