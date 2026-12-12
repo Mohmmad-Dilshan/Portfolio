@@ -746,12 +746,12 @@ export default function PortfolioView() {
                 My Projects
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-                Interactive <span className="text-orange-500">Case Studies.</span>
+                Featured <span className="text-orange-500">Projects.</span>
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-neutral-600 max-w-sm">
-              Scroll through live flagship builds — click the simulators inside
-              each card or open the full breakdown.
+              Every build showcased in 3D Laptop &amp; Mobile view with architecture
+              highlights, live links, and source code.
             </p>
           </div>
 
