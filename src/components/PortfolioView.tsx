@@ -58,14 +58,22 @@ import {
 } from "@/data/portfolio";
 
 const TOP_SKILLS = [
-  { name: "React 19", badge: "Re", color: "text-sky-600 bg-sky-50" },
-  { name: "Next.js", badge: "N", color: "text-neutral-900 bg-neutral-100" },
-  { name: "Node.js", badge: "JS", color: "text-emerald-600 bg-emerald-50" },
-  { name: "TypeScript", badge: "TS", color: "text-blue-600 bg-blue-50" },
-  { name: "Tailwind CSS", badge: "TW", color: "text-cyan-600 bg-cyan-50" },
-  { name: "PostgreSQL", badge: "PG", color: "text-indigo-600 bg-indigo-50" },
-  { name: "MongoDB", badge: "DB", color: "text-green-600 bg-green-50" },
-  { name: "Git & Vercel", badge: "▲", color: "text-orange-600 bg-orange-50" },
+  { name: "React 19", color: "text-sky-600 bg-sky-50" },
+  { name: "Next.js", color: "text-neutral-900 bg-neutral-100" },
+  { name: "JavaScript", color: "text-amber-600 bg-amber-50" },
+  { name: "TypeScript", color: "text-blue-600 bg-blue-50" },
+  { name: "Tailwind CSS", color: "text-cyan-600 bg-cyan-50" },
+  { name: "Node.js", color: "text-emerald-600 bg-emerald-50" },
+  { name: "Express.js", color: "text-neutral-800 bg-neutral-100" },
+  { name: "PHP", color: "text-indigo-600 bg-indigo-50" },
+  { name: "PostgreSQL", color: "text-indigo-600 bg-indigo-50" },
+  { name: "MySQL", color: "text-sky-700 bg-sky-50" },
+  { name: "MongoDB", color: "text-green-600 bg-green-50" },
+  { name: "Supabase", color: "text-emerald-600 bg-emerald-50" },
+  { name: "Firebase", color: "text-amber-600 bg-amber-50" },
+  { name: "Git & GitHub", color: "text-neutral-900 bg-neutral-100" },
+  { name: "Vercel", color: "text-neutral-900 bg-orange-50" },
+  { name: "Cloudflare", color: "text-orange-600 bg-orange-50" },
 ];
 
 const FOCUS_PHRASES = [
