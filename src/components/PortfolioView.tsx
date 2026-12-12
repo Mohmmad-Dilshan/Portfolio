@@ -122,7 +122,6 @@ function AchievementIcon({ icon }: { icon: Achievement["icon"] }) {
 }
 
 export default function PortfolioView() {
-  const [showAllSkills, setShowAllSkills] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [consoleTab, setConsoleTab] = useState<"whoami" | "audit" | "startup">("whoami");
@@ -644,17 +643,17 @@ export default function PortfolioView() {
           </div>
         </motion.section>
 
-        {/* ================= MY SKILLS ================= */}
+        {/* ================= MY SKILLS (MAC DOCK + FULL SKILL MATRIX) ================= */}
         <motion.section
           id="skills"
           initial={{ y: 18 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.4 }}
-          className="scroll-mt-24 space-y-8"
+          className="scroll-mt-24 space-y-6"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4 space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-4 space-y-2.5">
               <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
                 My Skills
               </span>
@@ -662,16 +661,9 @@ export default function PortfolioView() {
                 Technologies I Work With.
               </h2>
               <p className="text-sm text-neutral-600">
-                A versatile full-stack engineer with hands-on expertise across
-                frontend, backend, databases, and DevOps.
+                Full-stack engineering across frontend, backend APIs, SQL/NoSQL
+                databases, security auditing, and cloud deployment.
               </p>
-              <button
-                onClick={() => setShowAllSkills((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] hover:text-orange-500 transition-colors cursor-pointer"
-              >
-                {showAllSkills ? "Show Compact Grid" : "View All Skills"}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
             </div>
 
             <div className="lg:col-span-8">
@@ -679,30 +671,42 @@ export default function PortfolioView() {
             </div>
           </div>
 
-          {showAllSkills && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-              {SKILL_GROUPS.map((group) => (
+          {/* Always-Visible 4-Category Skill Matrix */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {SKILL_GROUPS.map((group, idx) => {
+              const dotColors = [
+                "bg-sky-500",
+                "bg-orange-500",
+                "bg-emerald-500",
+                "bg-indigo-500",
+              ];
+              return (
                 <div
                   key={group.category}
-                  className="rounded-2xl border border-black/[0.06] bg-white p-5 space-y-3 shadow-sm"
+                  className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm hover:shadow-md transition-shadow space-y-3"
                 >
-                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
-                    {group.category}
-                  </h3>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`h-2 w-2 rounded-full ${dotColors[idx % dotColors.length]}`}
+                    />
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A]">
+                      {group.category}
+                    </h3>
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-lg bg-[#FAF7F2] px-2.5 py-1 text-xs font-medium text-neutral-700"
+                        className="rounded-xl border border-black/[0.05] bg-[#FAF7F2] px-2.5 py-1 text-xs font-semibold text-neutral-700 hover:border-orange-300 hover:text-orange-600 transition-colors"
                       >
                         {item}
                       </span>
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+              );
+            })}
+          </div>
         </motion.section>
 
         {/* ================= MY PROJECTS (STICKY INTERACTIVE SHOWCASE) ================= */}
