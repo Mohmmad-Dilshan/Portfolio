@@ -496,136 +496,141 @@ export default function PortfolioView() {
 
       {/* ================= MAIN SECTIONS ================= */}
       <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-24 space-y-20 sm:space-y-24">
-        {/* ================= ABOUT ME (COMPACT 1-ROW STUDIO BENTO) ================= */}
+        {/* ================= ABOUT ME (ATTACHED 3D CHARACTER + INTERACTIVE BENTO) ================= */}
         <motion.section
           id="about"
           initial={{ y: 18 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.4 }}
-          className="scroll-mt-24"
+          className="scroll-mt-24 pt-4"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* Left: Stylized 3D Avatar Card */}
-            <div className="lg:col-span-4">
-              <Tilt3DCard intensity={7} className="h-full">
-                <div className="relative h-full min-h-[260px] rounded-3xl overflow-hidden border border-black/[0.06] shadow-sm bg-[#FFF4EC] p-2 flex flex-col">
-                  <img
-                    src="/images/dilshan-avatar.jpg"
-                    alt="Mohmmad Dilshan 3D Developer Avatar"
-                    className="h-60 sm:h-64 w-full object-cover object-top rounded-2xl"
-                  />
-                  <div className="mt-2 flex items-center justify-between px-2 py-1">
-                    <span className="font-mono text-[11px] font-bold text-[#0F172A]">
-                      @Mohmmad-Dilshan
-                    </span>
-                    <span className="rounded-full bg-orange-500 px-2.5 py-0.5 font-mono text-[10px] font-bold text-white">
-                      BUILDER
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            {/* Left/Center: About Me Card with 3D Cartoon Character Attached to its Edge */}
+            <div className="lg:col-span-8 relative">
+              {/* Soft 3D Ground Shadow & Floating 3D Character Attached on Left Edge */}
+              <motion.div
+                animate={{
+                  y: [0, -8, 0],
+                  rotate: [-1.5, 1.5, -1.5],
+                }}
+                transition={{
+                  duration: 4.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                whileHover={{ scale: 1.06, rotate: 2 }}
+                className="relative mx-auto lg:mx-0 lg:absolute lg:-left-10 lg:-bottom-4 z-20 flex flex-col items-center pointer-events-auto cursor-pointer mb-[-28px] lg:mb-0"
+              >
+                <img
+                  src="/images/dilshan-chibi.png"
+                  alt="Mohmmad Dilshan 3D Character"
+                  className="h-56 sm:h-64 lg:h-[310px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.22)] select-none"
+                />
+                {/* Soft 3D Floor Shadow */}
+                <div className="hidden lg:block h-3 w-32 rounded-full bg-[#0F172A]/15 blur-md -mt-2" />
+              </motion.div>
+
+              {/* Main About Me Card (Padded on left on desktop so character leans right onto it) */}
+              <Tilt3DCard intensity={4}>
+                <div className="rounded-3xl border border-black/[0.06] bg-white pt-10 pb-6 px-6 sm:p-8 lg:pl-52 shadow-[0_16px_45px_rgba(15,23,42,0.06)] flex flex-col justify-between space-y-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                        About Me
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold text-neutral-400">
+                        @Mohmmad-Dilshan
+                      </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
+                      Turning Ideas into Impactful{" "}
+                      <span className="text-orange-500">Digital Solutions.</span>
+                    </h2>
+                    <p className="text-sm text-neutral-600 leading-relaxed">
+                      {PROFILE.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <a
+                      href="#experience"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
+                    >
+                      Explore Experience
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8F3] border border-orange-200 px-3.5 py-2 text-[11px] font-bold text-orange-600">
+                      <Flame className="h-3.5 w-3.5" />
+                      SEO / GEO / AEO
                     </span>
                   </div>
                 </div>
               </Tilt3DCard>
             </div>
 
-            {/* Center: Crisp Compact Story Card */}
-            <div className="lg:col-span-5 rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
-                  About Me
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
-                  Turning Ideas into Impactful{" "}
-                  <span className="text-orange-500">Digital Solutions.</span>
-                </h2>
-                <p className="text-sm text-neutral-600 leading-relaxed">
-                  {PROFILE.summary}
-                </p>
-              </div>
-
-              <div>
-                <a
-                  href="#experience"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
-                >
-                  Explore Experience
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Right: Compact Terminal + Quick Highlight Pills */}
-            <div className="lg:col-span-3 flex flex-col gap-3 justify-between">
-              <div className="flex-1 rounded-3xl bg-[#0F172A] p-4 text-white shadow-md flex flex-col justify-start gap-4">
-                <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <div className="flex gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-rose-400" />
-                    <span className="h-2 w-2 rounded-full bg-amber-400" />
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            {/* Right: Sleek Interactive Terminal */}
+            <div className="lg:col-span-4 h-full">
+              <Tilt3DCard intensity={5} className="h-full">
+                <div className="h-full rounded-3xl bg-[#0F172A] p-5 sm:p-6 text-white shadow-xl flex flex-col justify-start gap-4">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                    </div>
+                    <div className="flex gap-1">
+                      {(
+                        [
+                          { id: "whoami", label: "bio" },
+                          { id: "audit", label: "audit" },
+                          { id: "startup", label: "win" },
+                        ] as const
+                      ).map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setConsoleTab(t.id)}
+                          className={`rounded-lg px-2.5 py-1 font-mono text-[10px] cursor-pointer transition-colors ${
+                            consoleTab === t.id
+                              ? "bg-orange-500 text-white font-bold"
+                              : "bg-white/5 text-slate-400 hover:text-white"
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex gap-1">
-                    {(
-                      [
-                        { id: "whoami", label: "bio" },
-                        { id: "audit", label: "audit" },
-                        { id: "startup", label: "win" },
-                      ] as const
-                    ).map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setConsoleTab(t.id)}
-                        className={`rounded-md px-2 py-0.5 font-mono text-[10px] cursor-pointer transition-colors ${
-                          consoleTab === t.id
-                            ? "bg-orange-500 text-white font-bold"
-                            : "text-slate-400 hover:text-white"
-                        }`}
-                      >
-                        {t.label}
-                      </button>
-                    ))}
-                  </div>
+
+                  {consoleTab === "whoami" && (
+                    <div className="font-mono text-xs space-y-2 text-slate-300">
+                      <p className="text-orange-400">$ whoami --full</p>
+                      <p>• Senior Dev @ SnapTech Digital</p>
+                      <p>• Founder @ CreatorBharat</p>
+                      <p>• Stack: React 19, Next.js, Node.js</p>
+                    </div>
+                  )}
+
+                  {consoleTab === "audit" && (
+                    <div className="font-mono text-xs space-y-2 text-slate-300">
+                      <p className="text-emerald-400">$ security-audit --pass</p>
+                      <p>• Unauth API routes fixed</p>
+                      <p>• RBAC 4-tier architecture</p>
+                      <p>• DB indexing &amp; pagination</p>
+                    </div>
+                  )}
+
+                  {consoleTab === "startup" && (
+                    <div className="font-mono text-xs space-y-2 text-slate-300">
+                      <p className="text-orange-400">$ milestones --verified</p>
+                      <p>• Vande Bharatam (Adani Group)</p>
+                      <p>• iStart Rajasthan Shortlisted</p>
+                      <p>• Pull Shark ×3 • YOLO • Quickdraw</p>
+                    </div>
+                  )}
                 </div>
-
-                {consoleTab === "whoami" && (
-                  <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
-                    <p className="text-orange-400">$ whoami</p>
-                    <p>• Senior Dev @ SnapTech</p>
-                    <p>• Founder @ CreatorBharat</p>
-                    <p>• React / Next.js / Node.js</p>
-                  </div>
-                )}
-
-                {consoleTab === "audit" && (
-                  <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
-                    <p className="text-emerald-400">$ security-audit</p>
-                    <p>• Unauth API routes fixed</p>
-                    <p>• RBAC 4-tier architecture</p>
-                    <p>• DB indexing &amp; pagination</p>
-                  </div>
-                )}
-
-                {consoleTab === "startup" && (
-                  <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
-                    <p className="text-orange-400">$ milestones</p>
-                    <p>• Vande Bharatam (Adani)</p>
-                    <p>• iStart Rajasthan Shortlist</p>
-                    <p>• Pull Shark ×3 • YOLO</p>
-                    <p>• SEO / GEO / AEO Expert</p>
-                  </div>
-                )}
-              </div>
-
-              <div className="rounded-2xl border border-orange-200 bg-[#FFF8F3] px-4 py-3 flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-extrabold text-[#0F172A]">
-                    SEO / GEO / AEO
-                  </div>
-                  <div className="text-[11px] text-neutral-500">
-                    Search &amp; AI Visibility
-                  </div>
-                </div>
-                <Flame className="h-4 w-4 text-orange-500 shrink-0" />
-              </div>
+              </Tilt3DCard>
             </div>
           </div>
         </motion.section>
