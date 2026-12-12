@@ -509,9 +509,9 @@ export default function PortfolioView() {
             {/* Left/Center: About Me Card with 3D Character Inside Beside Text */}
             <div className="lg:col-span-8">
               <Tilt3DCard intensity={4} className="h-full">
-                <div className="h-full rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8 shadow-[0_16px_45px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                  {/* 3D Character Inside Card Beside Text (No Background Box) */}
-                  <div className="sm:col-span-4 flex items-center justify-center">
+                <div className="h-full rounded-3xl border border-black/[0.06] bg-white p-5 sm:p-8 shadow-[0_16px_45px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
+                  {/* Desktop 3D Character (Left Inside Card) */}
+                  <div className="hidden sm:flex sm:col-span-4 items-center justify-center">
                     <motion.img
                       src="/images/dilshan-chibi.png"
                       alt="Mohmmad Dilshan 3D Character"
@@ -521,11 +521,11 @@ export default function PortfolioView() {
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
-                      className="h-52 sm:h-64 w-auto object-contain drop-shadow-[0_14px_22px_rgba(15,23,42,0.16)] select-none"
+                      className="h-64 w-auto object-contain drop-shadow-[0_14px_22px_rgba(15,23,42,0.16)] select-none"
                     />
                   </div>
 
-                  {/* Text Content Right Beside Character */}
+                  {/* Text Content (Mobile pairs Heading + 3D Character side-by-side) */}
                   <div className="sm:col-span-8 flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -536,10 +536,26 @@ export default function PortfolioView() {
                           @Mohmmad-Dilshan
                         </span>
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
-                        Turning Ideas into Impactful{" "}
-                        <span className="text-orange-500">Digital Solutions.</span>
-                      </h2>
+
+                      {/* Mobile: Heading + Compact 3D Character Side-by-Side */}
+                      <div className="flex sm:block items-center justify-between gap-3">
+                        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight flex-1">
+                          Turning Ideas into Impactful{" "}
+                          <span className="text-orange-500">Digital Solutions.</span>
+                        </h2>
+                        <motion.img
+                          src="/images/dilshan-chibi.png"
+                          alt="Mohmmad Dilshan 3D Character"
+                          animate={{ y: [0, -4, 0] }}
+                          transition={{
+                            duration: 3.8,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                          className="sm:hidden h-36 w-auto object-contain drop-shadow-[0_10px_16px_rgba(15,23,42,0.16)] shrink-0 select-none"
+                        />
+                      </div>
+
                       <p className="text-sm text-neutral-600 leading-relaxed">
                         {PROFILE.summary}
                       </p>
