@@ -545,13 +545,21 @@ export default function PortfolioView() {
                       </div>
 
                       <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
-                        Turning Ideas into Impactful{" "}
-                        <span className="text-orange-500">Digital Solutions.</span>
+                        I&apos;m Mohmmad Dilshan — Building{" "}
+                        <span className="text-orange-500">Digital Products.</span>
                       </h2>
 
                       <div className="flex items-center gap-3 sm:block">
                         <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed flex-1">
-                          {PROFILE.summary}
+                          I am a Full-Stack Developer who builds and ships complete
+                          products, from database and API design to production
+                          deployment. Currently, I work as a Senior Developer at{" "}
+                          <strong className="text-[#0F172A]">SnapTech Digital</strong>{" "}
+                          and I&apos;m the founder of{" "}
+                          <strong className="text-[#0F172A]">CreatorBharat</strong>, a
+                          live creator-brand discovery platform. I specialize in React,
+                          Next.js, Node.js/Express, security auditing, SEO/GEO/AEO, and
+                          scalable system design.
                         </p>
                         <motion.img
                           src="/images/dilshan-chibi.png"
