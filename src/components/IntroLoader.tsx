@@ -48,14 +48,15 @@ export default function IntroLoader({
             transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
             className="absolute inset-x-0 top-0 h-1/2 bg-[#FAF7F2] flex flex-col justify-end items-center pb-5 border-b border-black/[0.06]"
           >
-            <div className="overflow-hidden px-4">
+            <div className="overflow-hidden px-4 text-center">
               <motion.div
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] text-[#0F172A] text-center"
+                className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] text-[#0F172A]"
               >
-                MOHMMAD <span className="text-orange-500">DILSHAN</span>
+                WELCOME TO MY{" "}
+                <span className="text-orange-500">DIGITAL SPACE.</span>
               </motion.div>
             </div>
           </motion.div>
@@ -88,7 +89,7 @@ export default function IntroLoader({
               transition={{ duration: 0.4, delay: 0.18 }}
               className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.28em] text-neutral-500"
             >
-              Developer • Founder • Product Architect
+              Ideas • Engineering • Execution
             </motion.p>
           </motion.div>
         </div>
