@@ -671,39 +671,45 @@ export default function PortfolioView() {
             </div>
           </div>
 
-          {/* Always-Visible 4-Category Skill Matrix */}
+          {/* Always-Visible 3D Tilt Skill Matrix with Tactile Keycap Pills */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {SKILL_GROUPS.map((group, idx) => {
-              const dotColors = [
-                "bg-sky-500",
-                "bg-orange-500",
-                "bg-emerald-500",
-                "bg-indigo-500",
-              ];
+              const accents = [
+                { dot: "bg-sky-500", bar: "from-sky-400 to-blue-500" },
+                { dot: "bg-orange-500", bar: "from-orange-400 to-amber-500" },
+                { dot: "bg-emerald-500", bar: "from-emerald-400 to-teal-500" },
+                { dot: "bg-indigo-500", bar: "from-indigo-400 to-violet-500" },
+              ][idx % 4];
+
               return (
-                <div
-                  key={group.category}
-                  className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-sm hover:shadow-md transition-shadow space-y-3"
-                >
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`h-2 w-2 rounded-full ${dotColors[idx % dotColors.length]}`}
+                <Tilt3DCard key={group.category} intensity={7} className="h-full">
+                  <div className="relative h-full overflow-hidden rounded-3xl border border-black/[0.07] bg-gradient-to-br from-white via-white to-[#FAF7F2] p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)] hover:shadow-[0_20px_44px_rgba(15,23,42,0.09)] transition-shadow space-y-4">
+                    <div
+                      className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${accents.bar}`}
                     />
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A]">
-                      {group.category}
-                    </h3>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-xl border border-black/[0.05] bg-[#FAF7F2] px-2.5 py-1 text-xs font-semibold text-neutral-700 hover:border-orange-300 hover:text-orange-600 transition-colors"
-                      >
-                        {item}
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="flex items-center gap-2">
+                        <span className={`h-2 w-2 rounded-full ${accents.dot}`} />
+                        <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A]">
+                          {group.category}
+                        </h3>
+                      </div>
+                      <span className="font-mono text-[10px] font-bold text-neutral-300">
+                        0{idx + 1}
                       </span>
-                    ))}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-xl border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs font-semibold text-neutral-800 shadow-[0_2px_0_rgba(15,23,42,0.08)] hover:-translate-y-0.5 hover:border-orange-400 hover:text-orange-600 hover:shadow-[0_4px_10px_rgba(249,115,22,0.15)] transition-all cursor-default"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </Tilt3DCard>
               );
             })}
           </div>

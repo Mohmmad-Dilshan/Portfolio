@@ -47,8 +47,12 @@ export function SkillBrandIcon({ name }: { name: string }) {
       );
     case "Next.js":
       return (
-        <svg viewBox="0 0 24 24" className="h-6 w-6 text-[#0F172A]" fill="currentColor">
-          <path d="M12 2a10 10 0 1 0 7.7 16.38L9.62 6.84A.75.75 0 0 0 8.25 7.3v9.45a.75.75 0 0 0 1.5 0V9.5l8.84 10.12A10 10 0 0 0 12 2Zm2.75 5.25a.75.75 0 0 0-.75.75v4.6l1.5 1.72V8a.75.75 0 0 0-.75-.75Z" />
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#0F172A" />
+          <path
+            d="M8.6 16.2V7.8l7.9 10.1a9.9 9.9 0 0 1-1.35.9L9.8 11.4v4.8H8.6Zm6.8-8.4h1.2v5.4l-1.2-1.5V7.8Z"
+            fill="#FFFFFF"
+          />
         </svg>
       );
     case "Node.js":

@@ -40,7 +40,7 @@ function DockItem({
     <motion.div
       ref={ref}
       style={{ width, height: width }}
-      className="group relative flex flex-col items-center justify-center rounded-2xl border border-black/[0.07] bg-white shadow-sm hover:shadow-xl hover:border-orange-300 transition-colors cursor-pointer shrink-0"
+      className="group relative flex flex-col items-center justify-center rounded-[20px] border border-black/[0.08] bg-gradient-to-b from-white to-[#F7F4EE] shadow-[0_6px_16px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_14px_28px_rgba(249,115,22,0.18)] hover:border-orange-400/60 transition-colors cursor-pointer shrink-0"
     >
       <div
         className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl ${skill.color}`}
