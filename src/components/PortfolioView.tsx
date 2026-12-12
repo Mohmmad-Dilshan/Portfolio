@@ -510,12 +510,8 @@ export default function PortfolioView() {
             <div className="lg:col-span-8">
               <Tilt3DCard intensity={4} className="h-full">
                 <div className="h-full rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8 shadow-[0_16px_45px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                  {/* 3D Character Inside Card Beside Text */}
-                  <div className="sm:col-span-4 relative flex flex-col items-center justify-center rounded-2xl bg-[#FFF4EC] py-4 px-2 overflow-hidden">
-                    <div
-                      className="pointer-events-none absolute h-36 w-36 rounded-full bg-orange-500/15 blur-xl"
-                      aria-hidden="true"
-                    />
+                  {/* 3D Character Inside Card Beside Text (No Background Box) */}
+                  <div className="sm:col-span-4 flex items-center justify-center">
                     <motion.img
                       src="/images/dilshan-chibi.png"
                       alt="Mohmmad Dilshan 3D Character"
@@ -525,7 +521,7 @@ export default function PortfolioView() {
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
-                      className="relative z-10 h-52 sm:h-64 w-auto object-contain drop-shadow-[0_14px_22px_rgba(15,23,42,0.18)] select-none"
+                      className="h-52 sm:h-64 w-auto object-contain drop-shadow-[0_14px_22px_rgba(15,23,42,0.16)] select-none"
                     />
                   </div>
 
