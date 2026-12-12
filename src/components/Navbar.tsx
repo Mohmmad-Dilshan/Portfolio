@@ -91,8 +91,25 @@ export default function Navbar() {
     setActive(label);
     setCmdOpen(false);
     setMobileOpen(false);
+    const lenis = (
+      window as unknown as {
+        __lenis?: {
+          scrollTo: (
+            target: string | number,
+            opts?: { offset?: number; duration?: number }
+          ) => void;
+        };
+      }
+    ).__lenis;
+
     if (href === "#") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 1.1 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    } else if (lenis) {
+      lenis.scrollTo(href, { offset: -92, duration: 1.1 });
     } else {
       document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     }

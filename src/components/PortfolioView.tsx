@@ -140,10 +140,12 @@ export default function PortfolioView() {
   // Buttery smooth Lenis inertial scrolling
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      anchors: { offset: -92 },
     });
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     let rafId = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -152,6 +154,7 @@ export default function PortfolioView() {
     rafId = requestAnimationFrame(raf);
     return () => {
       cancelAnimationFrame(rafId);
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       lenis.destroy();
     };
   }, []);
@@ -552,8 +555,8 @@ export default function PortfolioView() {
 
             {/* Right: Compact Terminal + Quick Highlight Pills */}
             <div className="lg:col-span-3 flex flex-col gap-3 justify-between">
-              <div className="flex-1 rounded-3xl bg-[#0F172A] p-4 text-white shadow-md flex flex-col justify-between space-y-3">
-                <div className="flex items-center justify-between border-b border-white/10 pb-2">
+              <div className="flex-1 rounded-3xl bg-[#0F172A] p-4 text-white shadow-md flex flex-col justify-start gap-4">
+                <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                   <div className="flex gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-rose-400" />
                     <span className="h-2 w-2 rounded-full bg-amber-400" />
@@ -605,6 +608,7 @@ export default function PortfolioView() {
                   <div className="font-mono text-[11px] space-y-1.5 text-slate-300">
                     <p className="text-orange-400">$ milestones</p>
                     <p>• Vande Bharatam (Adani)</p>
+                    <p>• iStart Rajasthan Shortlist</p>
                     <p>• Pull Shark ×3 • YOLO</p>
                     <p>• SEO / GEO / AEO Expert</p>
                   </div>
@@ -1261,7 +1265,14 @@ export default function PortfolioView() {
             initial={{ opacity: 0, scale: 0.85, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 12 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => {
+              const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
+              if (lenis) {
+                lenis.scrollTo(0, { duration: 1.1 });
+              } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
             aria-label="Back to Top"
             className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-xl hover:bg-orange-500 transition-colors cursor-pointer"
           >

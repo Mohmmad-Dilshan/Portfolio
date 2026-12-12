@@ -266,13 +266,13 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
-    title: "Selected in Vande Bharatam",
-    organization: "Adani Group Startup Program",
-    badge: "Startup Selection",
+    title: "Vande Bharatam & iStart Rajasthan",
+    organization: "Adani Group & Govt. of Rajasthan",
+    badge: "Selected & Shortlisted",
     highlight: "CreatorBharat",
     icon: "trophy",
     description:
-      "Selected for the Vande Bharatam startup program backed by Adani Group with CreatorBharat; also applied to iStart Rajasthan and MU Ventures.",
+      "Selected in Vande Bharatam (Adani Group startup program) and shortlisted in iStart Rajasthan with CreatorBharat; also applied to MU Ventures.",
   },
   {
     title: "GitHub Open Source Recognition",

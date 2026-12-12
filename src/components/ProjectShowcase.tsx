@@ -6,65 +6,105 @@ import { PROJECTS, type Project } from "@/data/portfolio";
 import { GithubIcon } from "./BrandIcons";
 
 function InteractiveProjectDemo({ id }: { id: string }) {
-  const [cbTier, setCbTier] = useState<"micro" | "rising" | "pro">("rising");
+  const [cbTier, setCbTier] = useState<"scoring" | "portfolio" | "security">(
+    "scoring"
+  );
   const [rbacRole, setRbacRole] = useState<
     "SuperAdmin" | "HOD" | "Manager" | "Employee"
   >("SuperAdmin");
   const [voiceLang, setVoiceLang] = useState<"hi" | "en">("hi");
 
   if (id === "creatorbharat") {
-    const scoreMap = {
-      micro: { score: 78, reach: "15K+", fee: "0%" },
-      rising: { score: 94, reach: "120K+", fee: "0%" },
-      pro: { score: 98, reach: "500K+", fee: "0%" },
+    const viewMap = {
+      scoring: {
+        badge: "CB SCORE",
+        col1Label: "TARGET",
+        col1Val: "Tier-2 & 3",
+        col2Label: "COMMISSION",
+        col2Val: "0% Fee",
+        col3Label: "BILLING",
+        col3Val: "Razorpay",
+      },
+      portfolio: {
+        badge: "PORTFOLIOS",
+        col1Label: "PAGES",
+        col1Val: "Creator Bio",
+        col2Label: "AUTH",
+        col2Val: "JWT Secured",
+        col3Label: "DISCOVERY",
+        col3Val: "Brand Match",
+      },
+      security: {
+        badge: "AUDITED",
+        col1Label: "SECRETS",
+        col1Val: "Protected",
+        col2Label: "INPUTS",
+        col2Val: "Validated",
+        col3Label: "PROGRAM",
+        col3Val: "iStart + Adani",
+      },
     }[cbTier];
 
     return (
       <div className="rounded-2xl bg-[#0F172A] p-5 text-white space-y-4 shadow-inner">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[11px] text-orange-400">
-            LIVE DEMO // CB SCORE SIMULATOR
+            CREATORBHARAT // ARCHITECTURE
           </span>
           <span className="rounded-full bg-orange-500 px-2.5 py-0.5 font-mono text-[10px] font-bold">
-            SCORE: {scoreMap.score}
+            {viewMap.badge}
           </span>
         </div>
 
         <div className="flex gap-1.5">
-          {(["micro", "rising", "pro"] as const).map((tier) => (
+          {(
+            [
+              { id: "scoring", label: "CB Score" },
+              { id: "portfolio", label: "Portfolios" },
+              { id: "security", label: "Security" },
+            ] as const
+          ).map((tab) => (
             <button
-              key={tier}
+              key={tab.id}
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                setCbTier(tier);
+                setCbTier(tab.id);
               }}
-              className={`flex-1 rounded-xl py-2 font-mono text-[11px] font-semibold capitalize transition-all cursor-pointer ${
-                cbTier === tier
+              className={`flex-1 rounded-xl py-2 font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                cbTier === tab.id
                   ? "bg-orange-500 text-white"
                   : "bg-white/10 text-slate-300 hover:bg-white/15"
               }`}
             >
-              {tier}
+              {tab.label}
             </button>
           ))}
         </div>
 
         <div className="grid grid-cols-3 gap-2">
           <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-            <div className="text-[10px] font-mono text-slate-400">REACH</div>
-            <div className="text-sm font-bold mt-0.5">{scoreMap.reach}</div>
-          </div>
-          <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-            <div className="text-[10px] font-mono text-slate-400">COMMISSION</div>
-            <div className="text-sm font-bold text-emerald-400 mt-0.5">
-              {scoreMap.fee}
+            <div className="text-[10px] font-mono text-slate-400">
+              {viewMap.col1Label}
+            </div>
+            <div className="text-xs sm:text-sm font-bold mt-0.5">
+              {viewMap.col1Val}
             </div>
           </div>
           <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-            <div className="text-[10px] font-mono text-slate-400">PAYMENTS</div>
-            <div className="text-sm font-bold text-orange-400 mt-0.5">
-              Razorpay
+            <div className="text-[10px] font-mono text-slate-400">
+              {viewMap.col2Label}
+            </div>
+            <div className="text-xs sm:text-sm font-bold text-emerald-400 mt-0.5">
+              {viewMap.col2Val}
+            </div>
+          </div>
+          <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+            <div className="text-[10px] font-mono text-slate-400">
+              {viewMap.col3Label}
+            </div>
+            <div className="text-xs sm:text-sm font-bold text-orange-400 mt-0.5">
+              {viewMap.col3Val}
             </div>
           </div>
         </div>
