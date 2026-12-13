@@ -575,16 +575,16 @@ export default function PortfolioView() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <div className="flex items-center gap-2 sm:gap-3 pt-1">
                       <a
                         href="#experience"
-                        className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-500 transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-orange-500 transition-colors whitespace-nowrap"
                       >
                         Explore Experience
                         <ArrowRight className="h-3.5 w-3.5" />
                       </a>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8F3] border border-orange-200 px-3.5 py-2 text-[11px] font-bold text-orange-600">
-                        <Flame className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8F3] border border-orange-200 px-3 sm:px-3.5 py-2 text-[11px] font-bold text-orange-600 whitespace-nowrap">
+                        <Flame className="h-3.5 w-3.5 shrink-0" />
                         SEO / GEO / AEO
                       </span>
                     </div>
