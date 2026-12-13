@@ -41,7 +41,7 @@ import ProjectShowcase from "./ProjectShowcase";
 import TechDock from "./TechDock";
 import Tilt3DCard from "./Tilt3DCard";
 import HeroAmbient3D from "./HeroAmbient3D";
-import SpatialWorld3D from "./SpatialWorld3D";
+import ScrollReveal3D from "./ScrollReveal3D";
 import Globe3D from "./Globe3D";
 import TactileEffects from "./TactileEffects";
 import IntroLoader from "./IntroLoader";
@@ -194,9 +194,7 @@ export default function PortfolioView() {
     offset: ["start start", "end start"],
   });
 
-  // 3D Scroll-linked parallax & spatial recede transforms
-  const heroScale = useTransform(heroProgress, [0, 1], [1, 0.94]);
-  const heroFade = useTransform(heroProgress, [0, 0.85, 1], [1, 1, 0.4]);
+  // 3D Scroll-linked parallax transforms (blob & badge only, photo stays flush)
   const blobY = useTransform(heroProgress, [0, 1], [0, -28]);
   const blobRotate = useTransform(heroProgress, [0, 1], [6, 20]);
   const badgeY = useTransform(heroProgress, [0, 1], [0, -20]);
@@ -270,19 +268,17 @@ export default function PortfolioView() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FAF7F2] text-[#0F172A] overflow-x-clip">
-      <SpatialWorld3D />
+    <div className="min-h-screen bg-[#FAF7F2] text-[#0F172A] overflow-x-clip">
       <IntroLoader onComplete={() => setHeroReady(true)} />
       <TactileEffects />
       <Navbar />
 
-      {/* ================= HERO SECTION WITH 3D SCROLL RECEDE ================= */}
-      <motion.section
+      {/* ================= HERO SECTION ================= */}
+      <section
         ref={heroRef}
-        style={{ scale: heroScale, opacity: heroFade }}
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
-        className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-0 overflow-hidden origin-top"
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-0 overflow-hidden"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center lg:items-end">
           {/* Left Copy (Staggered Post-Intro Entrance) */}
@@ -492,10 +488,10 @@ export default function PortfolioView() {
             </motion.a>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* ================= TRUST / TECH STRIP ================= */}
-      <div className="relative z-20 bg-white/80 backdrop-blur-xl border-y border-black/[0.06] py-5">
+      <div className="relative z-20 bg-white border-y border-black/[0.06] py-5">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <span className="text-xs font-semibold text-neutral-500">
             Core stack &amp; platforms
@@ -512,22 +508,15 @@ export default function PortfolioView() {
         </div>
       </div>
 
-      {/* ================= MAIN SECTIONS (FLOATING OVER 3D SPATIAL WORLD) ================= */}
-      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-24 space-y-20 sm:space-y-24">
-        {/* ================= ABOUT ME (ATTACHED 3D CHARACTER + INTERACTIVE BENTO) ================= */}
-        <motion.section
-          id="about"
-          initial={{ y: 18 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.4 }}
-          className="scroll-mt-24 pt-4"
-        >
+      {/* ================= MAIN SECTIONS ================= */}
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-24 space-y-20 sm:space-y-24">
+        {/* ================= ABOUT ME (3D SECTION REVEAL) ================= */}
+        <ScrollReveal3D id="about" className="scroll-mt-24 pt-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Left/Center: About Me Card with 3D Character Inside Beside Text */}
             <div className="lg:col-span-8">
               <Tilt3DCard intensity={4} className="h-full">
-                <div className="h-full rounded-3xl border border-white/70 bg-white/80 backdrop-blur-xl p-5 sm:p-8 shadow-[0_16px_45px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
+                <div className="h-full rounded-3xl border border-black/[0.06] bg-white p-5 sm:p-8 shadow-[0_16px_45px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
                   {/* Desktop 3D Character (Left Inside Card) */}
                   <div className="hidden sm:flex sm:col-span-4 items-center justify-center">
                     <motion.img
@@ -668,17 +657,10 @@ export default function PortfolioView() {
               </Tilt3DCard>
             </div>
           </div>
-        </motion.section>
+        </ScrollReveal3D>
 
-        {/* ================= MY SKILLS (MAC DOCK + FULL SKILL MATRIX) ================= */}
-        <motion.section
-          id="skills"
-          initial={{ y: 18 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.4 }}
-          className="scroll-mt-24 space-y-6"
-        >
+        {/* ================= MY SKILLS (MAC DOCK + 3D MATRIX) ================= */}
+        <ScrollReveal3D id="skills" className="scroll-mt-24 space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-4 space-y-2.5">
               <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
@@ -710,7 +692,7 @@ export default function PortfolioView() {
 
               return (
                 <Tilt3DCard key={group.category} intensity={7} className="h-full">
-                  <div className="relative h-full overflow-hidden rounded-3xl border border-white/70 bg-white/80 backdrop-blur-xl p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)] hover:shadow-[0_20px_44px_rgba(15,23,42,0.09)] transition-shadow space-y-4">
+                  <div className="relative h-full overflow-hidden rounded-3xl border border-black/[0.07] bg-white p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)] hover:shadow-[0_20px_44px_rgba(15,23,42,0.09)] transition-shadow space-y-4">
                     <div
                       className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${accents.bar}`}
                     />
@@ -740,7 +722,7 @@ export default function PortfolioView() {
               );
             })}
           </div>
-        </motion.section>
+        </ScrollReveal3D>
 
         {/* ================= MY PROJECTS (STICKY INTERACTIVE SHOWCASE) ================= */}
         <motion.section
@@ -919,7 +901,7 @@ export default function PortfolioView() {
                 />
 
                 <Tilt3DCard intensity={4}>
-                  <div className="rounded-3xl border border-white/70 bg-white/80 backdrop-blur-xl p-5 sm:p-7 shadow-[0_12px_35px_rgba(15,23,42,0.05)] hover:border-orange-300/80 transition-colors space-y-4">
+                  <div className="rounded-3xl border border-black/[0.06] bg-white p-5 sm:p-7 shadow-[0_12px_35px_rgba(15,23,42,0.05)] hover:border-orange-300/80 transition-colors space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-black/[0.05] pb-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
