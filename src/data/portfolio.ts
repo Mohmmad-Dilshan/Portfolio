@@ -303,8 +303,36 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
 ];
 
-export const EDUCATION = {
-  degree: "Bachelor of Computer Applications (BCA)",
-  university: "Maharshi Dayanand Saraswati University (MDSU), Ajmer",
-  graduation: "October 2026",
-};
+export interface EducationItem {
+  level: string;
+  degree: string;
+  institution: string;
+  period: string;
+  highlight?: string;
+}
+
+export const EDUCATION_LIST: EducationItem[] = [
+  {
+    level: "Graduation",
+    degree: "Bachelor of Computer Applications (BCA)",
+    institution: "Maharshi Dayanand Saraswati University (MDSU), Ajmer",
+    period: "October 2026",
+    highlight: "Computer Applications",
+  },
+  {
+    level: "Senior Secondary (12th)",
+    degree: "Class 12th (Senior Secondary)",
+    institution: "Add your School & Board (e.g., RBSE / CBSE)",
+    period: "Year",
+    highlight: "Stream / Percentage",
+  },
+  {
+    level: "Secondary (10th)",
+    degree: "Class 10th (Secondary)",
+    institution: "Add your School & Board (e.g., RBSE / CBSE)",
+    period: "Year",
+    highlight: "Percentage / Grade",
+  },
+];
+
+export const EDUCATION = EDUCATION_LIST[0];
