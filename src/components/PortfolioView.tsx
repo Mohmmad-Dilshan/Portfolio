@@ -131,8 +131,12 @@ function AchievementIcon({ icon }: { icon: Achievement["icon"] }) {
 }
 
 export default function PortfolioView() {
-  const [activeExpIndex, setActiveExpIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const expRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: expProgress } = useScroll({
+    target: expRef,
+    offset: ["start 80%", "end 60%"],
+  });
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [consoleTab, setConsoleTab] = useState<"whoami" | "audit" | "startup">("whoami");
   const [focusIdx, setFocusIdx] = useState(0);
@@ -875,125 +879,95 @@ export default function PortfolioView() {
           </div>
         </motion.section>
 
-        {/* ================= INTERACTIVE EXPERIENCE EXPLORER & EDUCATION ================= */}
-        <motion.section
-          id="experience"
-          initial={{ y: 18 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.4 }}
-          className="scroll-mt-24 space-y-8"
-        >
+        {/* ================= SCROLL-DRIVEN 3D EXPERIENCE TIMELINE ================= */}
+        <section id="experience" className="scroll-mt-24 space-y-10">
           <div>
             <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
-              Experience &amp; Education
+              Career Journey
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mt-2">
               Where I&apos;ve <span className="text-orange-500">Worked.</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left Company Selector */}
-            <div className="lg:col-span-5 flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
-              {EXPERIENCE.map((exp, idx) => {
-                const isActive = idx === activeExpIndex;
-                return (
-                  <button
-                    key={`${exp.company}-${exp.role}`}
-                    type="button"
-                    onClick={() => setActiveExpIndex(idx)}
-                    className={`min-w-[210px] lg:min-w-0 w-full text-left rounded-2xl border p-4 transition-all cursor-pointer shrink-0 ${
-                      isActive
-                        ? "border-orange-400 bg-white shadow-[0_12px_30px_rgba(249,115,22,0.12)]"
-                        : "border-black/[0.06] bg-white/70 hover:bg-white"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-neutral-400">
-                      <span className={isActive ? "text-orange-500 font-bold" : ""}>
-                        0{idx + 1}
-                      </span>
-                      <span>{exp.period}</span>
-                    </div>
-                    <div className="font-display text-base font-extrabold text-[#0F172A] mt-1">
-                      {exp.company}
-                    </div>
-                    <div
-                      className={`text-xs font-medium mt-0.5 line-clamp-1 ${
-                        isActive ? "text-orange-600" : "text-neutral-500"
-                      }`}
-                    >
-                      {exp.role}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+          <div ref={expRef} className="relative pl-6 sm:pl-10 space-y-6">
+            {/* Background Track Line */}
+            <div className="absolute left-2.5 sm:left-4 top-2 bottom-2 w-[2px] bg-black/[0.08] rounded-full" />
+            {/* Scroll-Driven Animated Orange Progress Line */}
+            <motion.div
+              style={{ scaleY: expProgress }}
+              className="absolute left-2.5 sm:left-4 top-2 bottom-2 w-[2px] origin-top bg-orange-500 rounded-full"
+            />
 
-            {/* Right Active Role Details + Education */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8 shadow-sm min-h-[260px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={
-                      EXPERIENCE[activeExpIndex].company +
-                      EXPERIENCE[activeExpIndex].role
-                    }
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.18 }}
-                    className="space-y-4"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] pb-4">
+            {EXPERIENCE.map((exp, idx) => (
+              <div
+                key={`${exp.company}-${exp.role}`}
+                className="relative"
+              >
+                {/* Timeline Dot */}
+                <span
+                  className={`absolute -left-[21px] sm:-left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 ${
+                    exp.current
+                      ? "border-orange-500 bg-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.7)]"
+                      : "border-orange-400 bg-[#FAF7F2]"
+                  }`}
+                />
+
+                <Tilt3DCard intensity={4}>
+                  <div className="rounded-3xl border border-black/[0.06] bg-white p-5 sm:p-7 shadow-[0_12px_35px_rgba(15,23,42,0.05)] hover:border-orange-300/80 transition-colors space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-black/[0.05] pb-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
-                            {EXPERIENCE[activeExpIndex].role}
+                          <span className="font-mono text-[11px] font-bold text-orange-500">
+                            0{idx + 1}
+                          </span>
+                          <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+                            {exp.role}
                           </h3>
-                          {EXPERIENCE[activeExpIndex].current && (
+                          {exp.current && (
                             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
                               CURRENT
                             </span>
                           )}
                         </div>
-                        <div className="mt-1 flex items-center gap-2 text-sm font-semibold text-orange-600">
-                          {EXPERIENCE[activeExpIndex].url ? (
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-sm font-semibold text-orange-600">
+                          {exp.url ? (
                             <a
-                              href={EXPERIENCE[activeExpIndex].url}
+                              href={exp.url}
                               target="_blank"
                               rel="noreferrer"
                               className="inline-flex items-center gap-1 hover:underline"
                             >
-                              {EXPERIENCE[activeExpIndex].company}
+                              {exp.company}
                               <ArrowUpRight className="h-3.5 w-3.5" />
                             </a>
                           ) : (
-                            <span>{EXPERIENCE[activeExpIndex].company}</span>
+                            <span>{exp.company}</span>
                           )}
-                          {EXPERIENCE[activeExpIndex].location && (
-                            <span className="text-neutral-400 font-normal">
-                              • {EXPERIENCE[activeExpIndex].location}
+                          {exp.location && (
+                            <span className="text-neutral-400 font-normal text-xs">
+                              • {exp.location}
                             </span>
                           )}
                         </div>
                       </div>
-                      <span className="rounded-full bg-[#FAF7F2] px-3 py-1 font-mono text-[11px] font-semibold text-neutral-600">
-                        {EXPERIENCE[activeExpIndex].period}
+
+                      <span className="rounded-full bg-[#FAF7F2] px-3 py-1 font-mono text-[11px] font-semibold text-neutral-600 w-fit shrink-0">
+                        {exp.period}
                       </span>
                     </div>
 
-                    <ul className="space-y-2 text-sm text-neutral-600">
-                      {EXPERIENCE[activeExpIndex].highlights.map((h) => (
+                    <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
+                      {exp.highlights.map((h) => (
                         <li key={h} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0" />
+                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0" />
                           <span className="leading-relaxed">{h}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap gap-1.5 pt-2">
-                      {EXPERIENCE[activeExpIndex].tags.map((tag) => (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {exp.tags.map((tag) => (
                         <span
                           key={tag}
                           className="rounded-lg bg-[#FAF7F2] px-2.5 py-1 font-mono text-[11px] font-medium text-neutral-700"
@@ -1002,35 +976,51 @@ export default function PortfolioView() {
                         </span>
                       ))}
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                  </div>
+                </Tilt3DCard>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ================= SEPARATE EDUCATION SECTION ================= */}
+        <section id="education" className="scroll-mt-24 space-y-6">
+          <div>
+            <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+              Education
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mt-2">
+              Academic <span className="text-orange-500">Foundation.</span>
+            </h2>
+          </div>
+
+          <Tilt3DCard intensity={5}>
+            <div className="rounded-3xl border border-orange-200/80 bg-gradient-to-br from-white via-[#FFFBF7] to-[#FFF4EC] p-6 sm:p-8 shadow-[0_14px_40px_rgba(249,115,22,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-md shadow-orange-500/25 shrink-0">
+                  <GraduationCap className="h-6 w-6" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-lg sm:text-2xl font-extrabold text-[#0F172A]">
+                    {EDUCATION.degree}
+                  </h3>
+                  <p className="text-sm sm:text-base font-medium text-neutral-600">
+                    {EDUCATION.university}
+                  </p>
+                </div>
               </div>
 
-              {/* Education Strip */}
-              <div className="rounded-3xl border border-orange-200 bg-[#FFF8F3] p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-start gap-3.5">
-                  <div className="rounded-xl bg-orange-500 p-2.5 text-white shrink-0">
-                    <GraduationCap className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-orange-600 font-semibold">
-                      Education
-                    </span>
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
-                      {EDUCATION.degree}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-neutral-600">
-                      {EDUCATION.university}
-                    </p>
-                  </div>
-                </div>
-                <span className="font-mono text-xs font-bold text-orange-600 bg-white border border-orange-200 rounded-full px-3.5 py-1.5 w-fit shrink-0">
+              <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
+                <span className="rounded-full bg-[#0F172A] px-4 py-1.5 font-mono text-xs font-bold text-white w-fit">
                   {EDUCATION.graduation}
+                </span>
+                <span className="font-mono text-[11px] text-orange-600 font-semibold">
+                  Computer Applications
                 </span>
               </div>
             </div>
-          </div>
-        </motion.section>
+          </Tilt3DCard>
+        </section>
 
         {/* ================= WHAT I BUILD (3-PILLAR STRIP) ================= */}
         <motion.section
