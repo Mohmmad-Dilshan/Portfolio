@@ -13,8 +13,8 @@ import {
 import {
   ArrowRight,
   ArrowUp,
+  ArrowUpRight,
   Award,
-  Briefcase,
   Check,
   Clock,
   Code2,
@@ -24,16 +24,16 @@ import {
   Flame,
   Globe,
   GraduationCap,
+  Layers,
   Mail,
   MapPin,
   Rocket,
+  Search,
   Send,
   ShieldCheck,
-  Sparkles,
   Terminal,
   Trophy,
   X,
-  Zap,
 } from "lucide-react";
 import Navbar from "./Navbar";
 import ProjectMockup from "./ProjectMockup";
@@ -41,6 +41,7 @@ import ProjectShowcase from "./ProjectShowcase";
 import TechDock from "./TechDock";
 import Tilt3DCard from "./Tilt3DCard";
 import HeroAmbient3D from "./HeroAmbient3D";
+import Globe3D from "./Globe3D";
 import TactileEffects from "./TactileEffects";
 import IntroLoader from "./IntroLoader";
 import Lenis from "lenis";
@@ -130,6 +131,7 @@ function AchievementIcon({ icon }: { icon: Achievement["icon"] }) {
 }
 
 export default function PortfolioView() {
+  const [activeExpIndex, setActiveExpIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [consoleTab, setConsoleTab] = useState<"whoami" | "audit" | "startup">("whoami");
@@ -758,7 +760,7 @@ export default function PortfolioView() {
           <ProjectShowcase onSelectProject={setSelectedProject} />
         </motion.section>
 
-        {/* ================= DARK "MY JOURNEY IN NUMBERS" BANNER ================= */}
+        {/* ================= DARK "MY JOURNEY IN NUMBERS" BANNER + 3D GLOBE ================= */}
         <motion.section
           initial={{ y: 18 }}
           whileInView={{ y: 0 }}
@@ -766,7 +768,10 @@ export default function PortfolioView() {
           transition={{ duration: 0.4 }}
           className="relative overflow-hidden rounded-3xl bg-[#0F172A] px-6 sm:px-10 py-10 text-white shadow-xl"
         >
-          <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-orange-500/25 blur-3xl" />
+          <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-orange-500/20 blur-3xl" />
+          <div className="hidden lg:block pointer-events-none absolute -right-6 -bottom-10 opacity-80">
+            <Globe3D />
+          </div>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-3">
@@ -777,7 +782,7 @@ export default function PortfolioView() {
               </h2>
             </div>
 
-            <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
               <div className="space-y-1 border-l border-white/10 pl-4">
                 <Rocket className="h-5 w-5 text-orange-400 mb-2" />
                 <div className="text-2xl sm:text-3xl font-extrabold">
@@ -870,7 +875,7 @@ export default function PortfolioView() {
           </div>
         </motion.section>
 
-        {/* ================= EXPERIENCE & EDUCATION ================= */}
+        {/* ================= INTERACTIVE EXPERIENCE EXPLORER & EDUCATION ================= */}
         <motion.section
           id="experience"
           initial={{ y: 18 }}
@@ -888,64 +893,209 @@ export default function PortfolioView() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {EXPERIENCE.map((exp) => (
-              <div
-                key={`${exp.company}-${exp.role}`}
-                className="rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm space-y-3"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-xl bg-[#FAF7F2] p-2.5 text-orange-500">
-                      <Briefcase className="h-4 w-4" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Company Selector */}
+            <div className="lg:col-span-5 flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
+              {EXPERIENCE.map((exp, idx) => {
+                const isActive = idx === activeExpIndex;
+                return (
+                  <button
+                    key={`${exp.company}-${exp.role}`}
+                    type="button"
+                    onClick={() => setActiveExpIndex(idx)}
+                    className={`min-w-[210px] lg:min-w-0 w-full text-left rounded-2xl border p-4 transition-all cursor-pointer shrink-0 ${
+                      isActive
+                        ? "border-orange-400 bg-white shadow-[0_12px_30px_rgba(249,115,22,0.12)]"
+                        : "border-black/[0.06] bg-white/70 hover:bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-neutral-400">
+                      <span className={isActive ? "text-orange-500 font-bold" : ""}>
+                        0{idx + 1}
+                      </span>
+                      <span>{exp.period}</span>
                     </div>
-                    <div>
-                      <h3 className="text-base font-extrabold text-[#0F172A]">
-                        {exp.role}
-                      </h3>
-                      <p className="text-xs font-semibold text-orange-600">
-                        {exp.company}
-                        {exp.location ? ` • ${exp.location}` : ""}
-                      </p>
+                    <div className="font-display text-base font-extrabold text-[#0F172A] mt-1">
+                      {exp.company}
                     </div>
+                    <div
+                      className={`text-xs font-medium mt-0.5 line-clamp-1 ${
+                        isActive ? "text-orange-600" : "text-neutral-500"
+                      }`}
+                    >
+                      {exp.role}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Active Role Details + Education */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8 shadow-sm min-h-[260px]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={
+                      EXPERIENCE[activeExpIndex].company +
+                      EXPERIENCE[activeExpIndex].role
+                    }
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.18 }}
+                    className="space-y-4"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] pb-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                            {EXPERIENCE[activeExpIndex].role}
+                          </h3>
+                          {EXPERIENCE[activeExpIndex].current && (
+                            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
+                              CURRENT
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-1 flex items-center gap-2 text-sm font-semibold text-orange-600">
+                          {EXPERIENCE[activeExpIndex].url ? (
+                            <a
+                              href={EXPERIENCE[activeExpIndex].url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 hover:underline"
+                            >
+                              {EXPERIENCE[activeExpIndex].company}
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          ) : (
+                            <span>{EXPERIENCE[activeExpIndex].company}</span>
+                          )}
+                          {EXPERIENCE[activeExpIndex].location && (
+                            <span className="text-neutral-400 font-normal">
+                              • {EXPERIENCE[activeExpIndex].location}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <span className="rounded-full bg-[#FAF7F2] px-3 py-1 font-mono text-[11px] font-semibold text-neutral-600">
+                        {EXPERIENCE[activeExpIndex].period}
+                      </span>
+                    </div>
+
+                    <ul className="space-y-2 text-sm text-neutral-600">
+                      {EXPERIENCE[activeExpIndex].highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2.5">
+                          <span className="mt-2 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0" />
+                          <span className="leading-relaxed">{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {EXPERIENCE[activeExpIndex].tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-lg bg-[#FAF7F2] px-2.5 py-1 font-mono text-[11px] font-medium text-neutral-700"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Education Strip */}
+              <div className="rounded-3xl border border-orange-200 bg-[#FFF8F3] p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <div className="rounded-xl bg-orange-500 p-2.5 text-white shrink-0">
+                    <GraduationCap className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full bg-[#FAF7F2] px-2.5 py-1 font-mono text-[10px] font-semibold text-neutral-600 shrink-0">
-                    {exp.period}
-                  </span>
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-orange-600 font-semibold">
+                      Education
+                    </span>
+                    <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                      {EDUCATION.degree}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600">
+                      {EDUCATION.university}
+                    </p>
+                  </div>
                 </div>
-
-                <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-600 list-disc list-inside marker:text-orange-500">
-                  {exp.highlights.map((h) => (
-                    <li key={h} className="leading-relaxed">
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            {/* Education Card */}
-            <div className="rounded-3xl border border-orange-200 bg-[#FFF8F3] p-6 shadow-sm flex flex-col justify-between space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="rounded-xl bg-orange-500 p-2.5 text-white">
-                  <GraduationCap className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-orange-600 font-semibold">
-                    Education
-                  </span>
-                  <h3 className="text-lg font-extrabold text-[#0F172A]">
-                    {EDUCATION.degree}
-                  </h3>
-                  <p className="text-sm text-neutral-600">
-                    {EDUCATION.university}
-                  </p>
-                </div>
-              </div>
-              <div className="font-mono text-xs font-bold text-orange-600">
-                Expected Graduation: {EDUCATION.graduation}
+                <span className="font-mono text-xs font-bold text-orange-600 bg-white border border-orange-200 rounded-full px-3.5 py-1.5 w-fit shrink-0">
+                  {EDUCATION.graduation}
+                </span>
               </div>
             </div>
+          </div>
+        </motion.section>
+
+        {/* ================= WHAT I BUILD (3-PILLAR STRIP) ================= */}
+        <motion.section
+          initial={{ y: 18 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.4 }}
+          className="space-y-8"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="inline-block rounded-full bg-[#FFF0E6] px-3 py-1 text-xs font-semibold text-orange-600">
+                What I Deliver
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mt-2">
+                How I Help <span className="text-orange-500">Teams Ship.</span>
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <Tilt3DCard intensity={6} className="h-full">
+              <div className="h-full rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm space-y-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFF0E6] text-orange-500">
+                  <Layers className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-extrabold text-[#0F172A]">
+                  Zero-to-One SaaS &amp; MVPs
+                </h3>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                  End-to-end architecture from PostgreSQL/MongoDB schema and REST
+                  APIs to Razorpay billing and production deployment.
+                </p>
+              </div>
+            </Tilt3DCard>
+
+            <Tilt3DCard intensity={6} className="h-full">
+              <div className="h-full rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm space-y-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-extrabold text-[#0F172A]">
+                  Security &amp; Scale Audits
+                </h3>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                  Hardening unauthenticated endpoints, secrets hygiene, RBAC
+                  permissions, pagination, and database indexing.
+                </p>
+              </div>
+            </Tilt3DCard>
+
+            <Tilt3DCard intensity={6} className="h-full">
+              <div className="h-full rounded-3xl border border-orange-200 bg-[#FFF8F3] p-6 shadow-sm space-y-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-white">
+                  <Search className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-extrabold text-[#0F172A]">
+                  SEO / GEO / AEO Growth
+                </h3>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                  Engineering technical SEO, Generative Engine Optimization, and
+                  Answer Engine visibility for search &amp; AI discovery.
+                </p>
+              </div>
+            </Tilt3DCard>
           </div>
         </motion.section>
 
