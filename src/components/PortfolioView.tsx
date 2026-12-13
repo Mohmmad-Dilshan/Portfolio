@@ -1328,6 +1328,10 @@ export default function PortfolioView() {
               Building complete full-stack products from database &amp; API
               architecture to security auditing and SEO/GEO/AEO.
             </p>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] shadow-sm border border-black/[0.05]">
+              <MapPin className="h-3.5 w-3.5 text-orange-500 shrink-0" />
+              <span>{PROFILE.location}</span>
+            </div>
             <div className="flex items-center gap-2.5 pt-1">
               <a
                 href={PROFILE.socials.github}
@@ -1433,7 +1437,10 @@ export default function PortfolioView() {
                   {PROFILE.email}
                 </a>
               </li>
-              <li>{PROFILE.location}</li>
+              <li className="flex items-center gap-1.5 font-medium text-[#0F172A]">
+                <MapPin className="h-3.5 w-3.5 text-orange-500 shrink-0" />
+                <span>{PROFILE.location}</span>
+              </li>
               <li className="font-semibold text-orange-600">
                 Pan India &amp; Remote
               </li>
