@@ -57,7 +57,7 @@ function StickyProjectCard({
           transformStyle: "preserve-3d",
         }}
         onClick={() => onSelectProject(project)}
-        className="group rounded-3xl border border-black/[0.08] bg-white p-5 sm:p-8 shadow-[0_20px_55px_rgba(15,23,42,0.08)] hover:border-orange-300/90 transition-colors cursor-pointer"
+        className="group rounded-3xl border border-white/70 bg-white/85 backdrop-blur-xl p-5 sm:p-8 shadow-[0_20px_55px_rgba(15,23,42,0.08)] hover:border-orange-300/90 transition-colors cursor-pointer"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* 3D Laptop + Mobile Device Mockup */}
